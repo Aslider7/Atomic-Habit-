@@ -1,0 +1,3490 @@
+<!DOCTYPE html>
+<html lang="ms" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>ATOM 1% — Sistem Ubah Hidup & Bina Tabiat Harian</title>
+  <meta name="description" content="Aplikasi bina tabiat harian berasaskan sistem perubahan 1% sehari: Identiti, 4 Hukum Perubahan Tingkah Laku, Peraturan 2-Minit, Habit Stacking, dan Pemecah Tabiat Buruk." />
+  <meta name="theme-color" content="#0b1120" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="ATOM 1%" />
+  <meta property="og:title" content="ATOM 1% — Ubah Hidup 1% Lebih Baik Setiap Hari" />
+  <meta property="og:description" content="Sistem praktikal bina tabiat kekal, pecahkan tabiat buruk, dan kumpul undian identiti baharu setiap hari." />
+  <meta property="og:type" content="website" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%2310b981'/%3E%3Ccircle cx='32' cy='32' r='10' fill='%230b1120'/%3E%3Ccircle cx='32' cy='32' r='22' fill='none' stroke='%230b1120' stroke-width='4' stroke-dasharray='8 6'/%3E%3C/svg%3E" />
+
+  <style>
+    :root {
+      --bg: #0b1120;
+      --bg-soft: #111a2e;
+      --card: #162036;
+      --card-hover: #1c2944;
+      --border: #243352;
+      --text: #f1f5f9;
+      --text-muted: #94a3b8;
+      --primary: #10b981;
+      --primary-dark: #059669;
+      --primary-glow: rgba(16, 185, 129, 0.16);
+      --accent: #f59e0b;
+      --accent-soft: rgba(245, 158, 11, 0.15);
+      --danger: #ef4444;
+      --danger-soft: rgba(239, 68, 68, 0.15);
+      --info: #38bdf8;
+      --info-soft: rgba(56, 189, 248, 0.15);
+      --purple: #a855f7;
+      --purple-soft: rgba(168, 85, 247, 0.15);
+      --shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+      --radius: 16px;
+      --radius-sm: 12px;
+      --nav-h: 68px;
+      --font: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+    }
+
+    [data-theme="light"] {
+      --bg: #f4f7fb;
+      --bg-soft: #eaf0f7;
+      --card: #ffffff;
+      --card-hover: #f8fafc;
+      --border: #dde5f0;
+      --text: #0f172a;
+      --text-muted: #475569;
+      --primary: #059669;
+      --primary-dark: #047857;
+      --primary-glow: rgba(5, 150, 105, 0.12);
+      --accent: #d97706;
+      --accent-soft: rgba(217, 119, 6, 0.12);
+      --danger: #dc2626;
+      --danger-soft: rgba(220, 38, 38, 0.12);
+      --info: #0284c7;
+      --info-soft: rgba(2, 132, 199, 0.12);
+      --purple: #7e22ce;
+      --purple-soft: rgba(126, 34, 206, 0.12);
+      --shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+
+    body {
+      font-family: var(--font);
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      min-height: 100vh;
+      overflow-x: hidden;
+      padding-bottom: calc(var(--nav-h) + 24px);
+    }
+
+    body.landing-mode { padding-bottom: 32px; }
+
+    .app-shell {
+      max-width: 680px;
+      margin: 0 auto;
+      padding: 14px 16px 24px;
+    }
+
+    /* ============================================================
+       LANDING SCREEN (HIGH-CONVERTING FIRST-VISIT VIEW)
+       ============================================================ */
+    #landingScreen {
+      display: none;
+      max-width: 680px;
+      margin: 0 auto;
+      padding: 18px 16px 40px;
+      animation: fadeIn 0.25s ease;
+    }
+
+    #landingScreen.active { display: block; }
+
+    .landing-hero {
+      background: linear-gradient(155deg, rgba(16, 185, 129, 0.18), rgba(56, 189, 248, 0.08) 60%, var(--card));
+      border: 1px solid rgba(16, 185, 129, 0.4);
+      border-radius: 22px;
+      padding: 24px 18px;
+      text-align: center;
+      margin-bottom: 16px;
+      box-shadow: var(--shadow);
+    }
+
+    .landing-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.7px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: var(--primary-glow);
+      color: var(--primary);
+      border: 1px solid rgba(16, 185, 129, 0.35);
+      margin-bottom: 12px;
+    }
+
+    .landing-hero h1 { font-size: 25px; font-weight: 900; line-height: 1.22; margin-bottom: 10px; letter-spacing: -0.3px; }
+    .landing-hero p { font-size: 14px; color: var(--text-muted); margin-bottom: 18px; }
+
+    .landing-math-pill { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 14px 0 18px; }
+
+    .math-card { background: var(--bg-soft); border: 1px solid var(--border); border-radius: 14px; padding: 12px 10px; }
+    .math-card.good { border-color: rgba(16, 185, 129, 0.45); background: var(--primary-glow); }
+    .math-card.bad { border-color: rgba(239, 68, 68, 0.35); background: var(--danger-soft); }
+
+    .feature-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 16px; }
+
+    .feature-tile { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 14px 12px; }
+    .feature-tile .ft-ico { font-size: 22px; margin-bottom: 6px; }
+    .feature-tile h3 { font-size: 13px; font-weight: 800; margin-bottom: 4px; }
+    .feature-tile p { font-size: 12px; color: var(--text-muted); line-height: 1.45; }
+
+    .compare-table { width: 100%; border-collapse: collapse; font-size: 12px; margin-top: 8px; }
+    .compare-table th, .compare-table td { padding: 9px 8px; border-bottom: 1px solid var(--border); text-align: left; }
+    .compare-table th:not(:first-child), .compare-table td:not(:first-child) { text-align: center; width: 24%; }
+
+    /* Header */
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 16px;
+      padding: 10px 14px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      position: sticky;
+      top: 10px;
+      z-index: 40;
+      backdrop-filter: blur(10px);
+    }
+
+    .brand { display: flex; align-items: center; gap: 10px; }
+
+    .brand-logo {
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--primary), #34d399);
+      color: #06281e;
+      font-weight: 900;
+      font-size: 14px;
+      display: grid;
+      place-items: center;
+      letter-spacing: -0.5px;
+      box-shadow: 0 4px 14px rgba(16, 185, 129, 0.35);
+    }
+
+    .brand-text h1 { font-size: 15px; font-weight: 800; letter-spacing: 0.2px; line-height: 1.15; }
+    .brand-text span { font-size: 11px; color: var(--text-muted); display: block; }
+
+    .top-actions { display: flex; align-items: center; gap: 6px; }
+
+    .icon-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--bg-soft);
+      color: var(--text);
+      font-size: 15px;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+      transition: transform 0.15s, background 0.2s;
+    }
+
+    .icon-btn:active { transform: scale(0.92); }
+
+    .plan-pill {
+      font-size: 11px;
+      font-weight: 800;
+      padding: 6px 10px;
+      border-radius: 999px;
+      cursor: pointer;
+      border: 1px solid var(--border);
+      letter-spacing: 0.4px;
+    }
+
+    .plan-pill.free { background: var(--accent-soft); color: var(--accent); border-color: rgba(245, 158, 11, 0.4); }
+    .plan-pill.pro { background: linear-gradient(135deg, #10b981, #059669); color: #fff; border-color: transparent; }
+
+    /* Cards & Layout */
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      margin-bottom: 14px;
+      box-shadow: var(--shadow);
+    }
+
+    .card-header { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 12px; }
+    .card-title { font-size: 15px; font-weight: 800; display: flex; align-items: center; gap: 8px; }
+    .muted { color: var(--text-muted); font-size: 13px; }
+    .small { font-size: 12px; }
+
+    /* Hero Identity Card */
+    .identity-hero {
+      background: linear-gradient(145deg, rgba(16, 185, 129, 0.14), rgba(56, 189, 248, 0.08)), var(--card);
+      border: 1px solid rgba(16, 185, 129, 0.35);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .identity-label { font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.8px; color: var(--primary); margin-bottom: 4px; }
+    .identity-statement { font-size: 18px; font-weight: 800; line-height: 1.3; margin-bottom: 12px; }
+    .stats-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 12px; }
+
+    .stat-box { background: var(--bg-soft); border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 10px 8px; text-align: center; }
+    .stat-val { font-size: 18px; font-weight: 900; color: var(--primary); line-height: 1.1; }
+    .stat-lbl { font-size: 11px; color: var(--text-muted); margin-top: 3px; }
+
+    /* Progress Bar */
+    .progress-wrap { margin-top: 12px; }
+    .progress-meta { display: flex; justify-content: space-between; font-size: 12px; font-weight: 700; margin-bottom: 6px; }
+    .progress-track { width: 100%; height: 10px; background: var(--bg-soft); border-radius: 999px; overflow: hidden; border: 1px solid var(--border); }
+    .progress-fill { height: 100%; background: linear-gradient(90deg, var(--primary), #34d399); border-radius: 999px; transition: width 0.35s ease; }
+
+    /* Date Switcher (Hari Ini / Semalam) */
+    .date-switcher {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+      background: var(--bg-soft);
+      border: 1px solid var(--border);
+      padding: 4px;
+      border-radius: var(--radius-sm);
+      margin-bottom: 12px;
+    }
+
+    .date-tab-btn {
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      font-size: 12px;
+      font-weight: 800;
+      padding: 8px 10px;
+      border-radius: 9px;
+      cursor: pointer;
+      font-family: inherit;
+      transition: all 0.2s;
+    }
+
+    .date-tab-btn.active { background: var(--card); color: var(--primary); box-shadow: 0 2px 8px rgba(0, 0, 0, 0.16); }
+
+    .yesterday-notice {
+      background: var(--accent-soft);
+      border: 1px solid rgba(245, 158, 11, 0.45);
+      color: var(--accent);
+      padding: 9px 12px;
+      border-radius: var(--radius-sm);
+      font-size: 12px;
+      font-weight: 700;
+      margin-bottom: 12px;
+      display: none;
+    }
+
+    .yesterday-notice.show { display: block; }
+
+    /* Low Energy Toggle Banner */
+    .mode-banner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 14px;
+      border-radius: var(--radius-sm);
+      background: var(--bg-soft);
+      border: 1px solid var(--border);
+      margin-bottom: 14px;
+    }
+
+    .mode-banner.active { background: var(--accent-soft); border-color: rgba(245, 158, 11, 0.45); }
+
+    .switch { position: relative; width: 48px; height: 26px; flex-shrink: 0; }
+    .switch input { opacity: 0; width: 0; height: 0; }
+
+    .slider { position: absolute; inset: 0; background: var(--border); border-radius: 999px; cursor: pointer; transition: 0.25s; }
+    .slider:before { content: ""; position: absolute; width: 20px; height: 20px; left: 3px; top: 3px; background: #fff; border-radius: 50%; transition: 0.25s; }
+    .switch input:checked + .slider { background: var(--accent); }
+    .switch input:checked + .slider:before { transform: translateX(22px); }
+
+    /* Time Group Header */
+    .time-group-head {
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      color: var(--text-muted);
+      margin: 12px 0 6px 4px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .time-group-head:first-child { margin-top: 2px; }
+
+    /* Habit Item */
+    .habit-list { display: flex; flex-direction: column; gap: 10px; }
+
+    .habit-item {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px;
+      transition: border-color 0.2s, transform 0.15s, background 0.2s;
+    }
+
+    .habit-item.done { border-color: rgba(16, 185, 129, 0.55); background: linear-gradient(135deg, var(--primary-glow), var(--card)); }
+    .habit-item.warn-miss { border-color: rgba(245, 158, 11, 0.6); }
+
+    .habit-top { display: flex; align-items: flex-start; gap: 12px; }
+
+    .check-circle {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      border: 2px solid var(--border);
+      background: var(--bg-soft);
+      color: transparent;
+      display: grid;
+      place-items: center;
+      font-size: 15px;
+      font-weight: 900;
+      cursor: pointer;
+      flex-shrink: 0;
+      margin-top: 1px;
+      transition: all 0.2s;
+    }
+
+    .habit-item.done .check-circle {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #fff;
+      transform: scale(1.06);
+      box-shadow: 0 0 14px rgba(16, 185, 129, 0.45);
+    }
+
+    .habit-body { flex: 1; min-width: 0; }
+    .habit-name { font-size: 15px; font-weight: 800; margin-bottom: 3px; word-break: break-word; }
+    .habit-item.done .habit-name { text-decoration: line-through; opacity: 0.78; }
+    .habit-meta { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+
+    .chip {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: var(--bg-soft);
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+    }
+
+    .chip.green { background: var(--primary-glow); color: var(--primary); border-color: rgba(16, 185, 129, 0.3); }
+    .chip.amber { background: var(--accent-soft); color: var(--accent); border-color: rgba(245, 158, 11, 0.35); }
+    .chip.blue { background: var(--info-soft); color: var(--info); border-color: rgba(56, 189, 248, 0.3); }
+    .chip.red { background: var(--danger-soft); color: var(--danger); border-color: rgba(239, 68, 68, 0.3); }
+    .chip.purple { background: var(--purple-soft); color: var(--purple); border-color: rgba(168, 85, 247, 0.3); }
+
+    .habit-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px dashed var(--border);
+      flex-wrap: wrap;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 10px 14px;
+      border-radius: var(--radius-sm);
+      border: 1px solid transparent;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.15s, opacity 0.2s, background 0.2s;
+      font-family: inherit;
+      text-decoration: none;
+    }
+
+    .btn:active { transform: scale(0.97); }
+    .btn:disabled { opacity: 0.55; cursor: not-allowed; }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-primary:hover { background: var(--primary-dark); }
+    .btn-accent { background: var(--accent); color: #111827; }
+    .btn-ghost { background: var(--bg-soft); color: var(--text); border-color: var(--border); }
+    .btn-danger { background: var(--danger-soft); color: var(--danger); border-color: rgba(239, 68, 68, 0.3); }
+    .btn-sm { padding: 6px 10px; font-size: 12px; border-radius: 9px; }
+    .btn-full { width: 100%; }
+
+    /* Form Controls */
+    .form-group { margin-bottom: 12px; }
+    .form-label { display: block; font-size: 12px; font-weight: 700; margin-bottom: 5px; color: var(--text); }
+    .form-hint { font-size: 11px; color: var(--text-muted); margin-top: 3px; }
+
+    input[type="text"], input[type="time"], input[type="date"], input[type="password"], select, textarea {
+      width: 100%;
+      padding: 11px 12px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--bg-soft);
+      color: var(--text);
+      font-size: 14px;
+      font-family: inherit;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    input:focus, select:focus, textarea:focus { border-color: var(--primary); }
+    textarea { resize: vertical; min-height: 74px; }
+
+    /* Bottom Navigation */
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: var(--nav-h);
+      background: var(--card);
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-around;
+      align-items: center;
+      z-index: 50;
+      padding: 0 6px;
+      box-shadow: 0 -6px 24px rgba(0, 0, 0, 0.25);
+    }
+
+    .nav-item {
+      flex: 1;
+      max-width: 120px;
+      background: none;
+      border: none;
+      color: var(--text-muted);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      font-size: 10px;
+      font-weight: 700;
+      cursor: pointer;
+      padding: 6px 2px;
+      border-radius: 12px;
+      transition: color 0.2s, background 0.2s;
+      font-family: inherit;
+    }
+
+    .nav-item .nav-ico { font-size: 19px; line-height: 1; }
+    .nav-item.active { color: var(--primary); background: var(--primary-glow); }
+
+    /* Tabs Visibility */
+    .tab-view { display: none; animation: fadeIn 0.22s ease; }
+    .tab-view.active { display: block; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+
+    /* Subtabs */
+    .subtabs {
+      display: flex;
+      gap: 6px;
+      background: var(--bg-soft);
+      padding: 5px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      margin-bottom: 14px;
+      overflow-x: auto;
+    }
+
+    .subtab {
+      flex: 1;
+      white-space: nowrap;
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      font-size: 12px;
+      font-weight: 700;
+      padding: 8px 10px;
+      border-radius: 9px;
+      cursor: pointer;
+      font-family: inherit;
+    }
+
+    .subtab.active { background: var(--card); color: var(--primary); box-shadow: 0 2px 8px rgba(0,0,0,0.15); }
+
+    /* Heatmap */
+    .heatmap-weekdays {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 6px;
+      margin-top: 10px;
+      text-align: center;
+      font-size: 10px;
+      font-weight: 800;
+      color: var(--text-muted);
+    }
+
+    .heatmap-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; margin-top: 6px; }
+
+    .heat-cell {
+      aspect-ratio: 1;
+      border-radius: 8px;
+      background: var(--bg-soft);
+      border: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      font-size: 10px;
+      font-weight: 700;
+      color: var(--text-muted);
+      position: relative;
+      user-select: none;
+    }
+
+    .heat-cell.empty-pad { background: transparent; border-color: transparent; pointer-events: none; }
+    .heat-cell.lvl-1 { background: rgba(16, 185, 129, 0.24); border-color: rgba(16, 185, 129, 0.35); color: var(--text); }
+    .heat-cell.lvl-2 { background: rgba(16, 185, 129, 0.5); border-color: rgba(16, 185, 129, 0.65); color: #fff; }
+    .heat-cell.lvl-3 { background: rgba(16, 185, 129, 0.88); border-color: #10b981; color: #fff; }
+    .heat-cell.today { outline: 2px solid var(--accent); outline-offset: 1px; }
+    .heat-cell.locked { opacity: 0.42; cursor: pointer; background: repeating-linear-gradient(45deg, var(--bg-soft), var(--bg-soft) 4px, var(--border) 4px, var(--border) 8px); }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(2, 6, 23, 0.78);
+      backdrop-filter: blur(5px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 100;
+    }
+
+    .modal-backdrop.open { display: flex; }
+
+    .modal {
+      width: 100%;
+      max-width: 480px;
+      max-height: 90vh;
+      overflow-y: auto;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 20px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+      animation: popIn 0.2s ease;
+    }
+
+    @keyframes popIn { from { transform: scale(0.95); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+
+    .modal-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; gap: 10px; }
+
+    .modal-close {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      border: 1px solid var(--border);
+      background: var(--bg-soft);
+      color: var(--text);
+      font-size: 16px;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    /* Timer Ring */
+    .timer-display {
+      width: 184px;
+      height: 184px;
+      margin: 16px auto;
+      border-radius: 50%;
+      background: conic-gradient(var(--primary) var(--deg, 360deg), var(--bg-soft) 0deg);
+      display: grid;
+      place-items: center;
+      position: relative;
+    }
+
+    .timer-inner {
+      width: 156px;
+      height: 156px;
+      border-radius: 50%;
+      background: var(--card);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .timer-num { font-size: 36px; font-weight: 900; font-variant-numeric: tabular-nums; letter-spacing: 1px; }
+
+    /* Badges */
+    .badge-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+
+    .badge-card {
+      background: var(--bg-soft);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 12px;
+      text-align: center;
+      opacity: 0.48;
+      filter: grayscale(0.85);
+      transition: all 0.25s;
+    }
+
+    .badge-card.unlocked {
+      opacity: 1;
+      filter: none;
+      border-color: rgba(16, 185, 129, 0.5);
+      background: linear-gradient(160deg, var(--primary-glow), var(--bg-soft));
+    }
+
+    .badge-ico { font-size: 26px; margin-bottom: 4px; }
+    .badge-name { font-size: 13px; font-weight: 800; }
+    .badge-desc { font-size: 11px; color: var(--text-muted); margin-top: 2px; }
+
+    /* Scorecard row */
+    .score-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      background: var(--bg-soft);
+      border: 1px solid var(--border);
+      margin-bottom: 8px;
+    }
+
+    /* Paywall comparison */
+    .pro-card {
+      background: linear-gradient(145deg, rgba(16, 185, 129, 0.16), rgba(245, 158, 11, 0.08)), var(--bg-soft);
+      border: 1px solid rgba(16, 185, 129, 0.45);
+      border-radius: var(--radius);
+      padding: 16px;
+      margin: 12px 0;
+    }
+
+    .pro-list { list-style: none; display: flex; flex-direction: column; gap: 8px; margin: 12px 0; font-size: 13px; }
+    .pro-list li::before { content: "✓ "; color: var(--primary); font-weight: 900; }
+
+    .locked-box {
+      border: 1px dashed rgba(245, 158, 11, 0.55);
+      background: linear-gradient(145deg, var(--accent-soft), var(--card));
+      border-radius: var(--radius);
+      padding: 20px 16px;
+      text-align: center;
+    }
+
+    .blueprint-card {
+      background: var(--bg-soft);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 12px;
+      margin-bottom: 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: calc(var(--nav-h) + 16px);
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: #0f172a;
+      color: #f8fafc;
+      border: 1px solid var(--primary);
+      padding: 10px 16px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 700;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.25s ease;
+      z-index: 250;
+      max-width: 92vw;
+      text-align: center;
+    }
+
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+    /* Onboarding */
+    .onboard-step { display: none; }
+    .onboard-step.active { display: block; }
+    .choice-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 12px 0; }
+
+    .choice-btn {
+      padding: 12px 10px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--bg-soft);
+      color: var(--text);
+      font-size: 12px;
+      font-weight: 700;
+      text-align: left;
+      cursor: pointer;
+      transition: all 0.18s;
+      font-family: inherit;
+    }
+
+    .choice-btn.selected { border-color: var(--primary); background: var(--primary-glow); color: var(--primary); }
+
+    /* SVG Chart container */
+    .chart-box {
+      width: 100%;
+      overflow: hidden;
+      background: var(--bg-soft);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 10px;
+      margin-top: 10px;
+    }
+
+    .quota-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: var(--bg-soft);
+      border: 1px solid var(--border);
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      margin-bottom: 12px;
+      font-size: 12px;
+    }
+
+    #confettiCanvas { position: fixed; inset: 0; pointer-events: none; z-index: 300; }
+
+    .footer-note {
+      text-align: center;
+      font-size: 11px;
+      color: var(--text-muted);
+      margin-top: 22px;
+      padding: 8px;
+      user-select: none;
+      cursor: default;
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 26px 16px;
+      background: var(--bg-soft);
+      border: 1px dashed var(--border);
+      border-radius: var(--radius);
+    }
+
+    .accordion-item {
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      background: var(--bg-soft);
+      margin-bottom: 8px;
+      overflow: hidden;
+    }
+
+    .accordion-head {
+      width: 100%;
+      background: none;
+      border: none;
+      color: var(--text);
+      padding: 12px 14px;
+      text-align: left;
+      font-size: 13px;
+      font-weight: 800;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      cursor: pointer;
+      font-family: inherit;
+    }
+
+    .accordion-body { display: none; padding: 0 14px 12px; font-size: 13px; color: var(--text-muted); line-height: 1.55; }
+    .accordion-item.open .accordion-body { display: block; }
+
+    .share-preview-img {
+      width: 100%;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      margin: 10px 0;
+      display: block;
+    }
+  </style>
+</head>
+<body>
+  <canvas id="confettiCanvas"></canvas>
+
+  <!-- ======================================================================
+       HALAMAN PENDARATAN JUALAN (HIGH-CONVERTING LANDING SCREEN)
+  ======================================================================= -->
+  <section id="landingScreen">
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px;">
+      <div class="brand">
+        <div class="brand-logo">1%</div>
+        <div class="brand-text">
+          <h1 id="landingBrandName">ATOM 1%</h1>
+          <span>Sistem Tabiat & Evolusi Diri</span>
+        </div>
+      </div>
+      <button class="btn btn-ghost btn-sm" id="landingRedeemBtn">🔑 Ada Kod PRO?</button>
+    </div>
+
+    <div class="landing-hero">
+      <div class="landing-badge">✨ Berasaskan Sistem Perubahan 1% Sehari</div>
+      <h1>Ubah Hidup Anda 1% Sehari — Tanpa Bergantung Pada Motivasi</h1>
+      <p>Motivasi cepat pudar, tetapi <strong>sistem yang betul</strong> menjadikan disiplin automatik. Kumpul undian identiti baharu, guna Peraturan 2-Minit semasa penat, dan pecahkan tabiat buruk secara sistematik.</p>
+
+      <div class="landing-math-pill">
+        <div class="math-card good">
+          <div style="font-size:11px; color:var(--text-muted);">1% Lebih Baik Setiap Hari</div>
+          <div style="font-size:26px; font-weight:900; color:var(--primary);">37.78×</div>
+          <div style="font-size:11px; color:var(--text-muted);">Dalam 365 hari</div>
+        </div>
+        <div class="math-card bad">
+          <div style="font-size:11px; color:var(--text-muted);">1% Bertangguh Setiap Hari</div>
+          <div style="font-size:26px; font-weight:900; color:var(--danger);">0.03×</div>
+          <div style="font-size:11px; color:var(--text-muted);">Hampir ke sifar</div>
+        </div>
+      </div>
+
+      <button class="btn btn-primary btn-full" id="landingStartFreeBtn" style="font-size:15px; padding:14px;">🚀 Cuba Percuma Sekarang (Sedia &lt; 60 Saat)</button>
+      <div style="font-size:11px; color:var(--text-muted); margin-top:8px;">Tiada daftar emel diperlukan • 100% privasi dalam telefon anda • Boleh pasang ke skrin utama</div>
+    </div>
+
+    <div class="feature-grid">
+      <div class="feature-tile">
+        <div class="ft-ico">⚡</div>
+        <h3>Mod Hari Penat (2-Minit)</h3>
+        <p>Kecilkan tabiat kepada versi 2 minit ketika sibuk supaya rantaian tidak putus.</p>
+      </div>
+      <div class="feature-tile">
+        <div class="ft-ico">🧱</div>
+        <h3>Arkitek 4 Hukum</h3>
+        <p>Bina Habit Stacking, susun persekitaran, dan ganjaran segera dengan jelas.</p>
+      </div>
+      <div class="feature-tile">
+        <div class="ft-ico">🛡️</div>
+        <h3>Pemecah Tabiat Buruk</h3>
+        <p>Hentikan skrol telefon & tabiat merosakkan guna 4 Hukum Songsang + log pencetus.</p>
+      </div>
+      <div class="feature-tile">
+        <div class="ft-ico">✍️</div>
+        <h3>Kontrak & Bukti Identiti</h3>
+        <p>Meterai kontrak bersama saksi WhatsApp & jana kad bukti kemajuan anda.</p>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-header" style="margin-bottom:6px;">
+        <div class="card-title">💎 Percuma vs PRO Seumur Hidup</div>
+        <span class="chip green" id="landingPriceChip">RM29 Sekali Sahaja</span>
+      </div>
+      <p class="muted small">Cuba dahulu secara percuma. Naik taraf bila anda bersedia membuka sistem penuh tanpa bayaran bulanan.</p>
+      <table class="compare-table">
+        <thead>
+          <tr>
+            <th>Ciri Utama</th>
+            <th>Percuma</th>
+            <th style="color:var(--primary);">PRO</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>Tabiat Aktif & Pemasa 2-Minit</td><td>Had 3</td><td><strong>Tanpa Had</strong></td></tr>
+          <tr><td>Pustaka Blueprint Gaya Hidup MY</td><td>3 Asas</td><td><strong>12 Lengkap</strong></td></tr>
+          <tr><td>Pemecah Tabiat Buruk + Log Pencetus</td><td>—</td><td><strong>✓ Penuh</strong></td></tr>
+          <tr><td>Semakan Mingguan & Kad Bukti PNG</td><td>—</td><td><strong>✓ Penuh</strong></td></tr>
+          <tr><td>Peta 35 Hari Penuh & Eksport CSV</td><td>14 Hari</td><td><strong>35 Hari + CSV</strong></td></tr>
+        </tbody>
+      </table>
+      <button class="btn btn-accent btn-full" style="margin-top:12px;" id="landingBuyProBtn">🔓 Lihat Pakej PRO Seumur Hidup</button>
+    </div>
+
+    <div class="card">
+      <div class="card-title" style="margin-bottom:10px;">❓ Soalan Lazim (FAQ)</div>
+      <div class="accordion-item open">
+        <button type="button" class="accordion-head" onclick="this.parentElement.classList.toggle('open')">
+          <span>Adakah saya perlu bayar setiap bulan?</span><span>▾</span>
+        </button>
+        <div class="accordion-body">Tidak sama sekali. Pelan Percuma boleh digunakan selama mana anda mahu, dan Pelan PRO hanya melibatkan <strong>bayaran sekali sahaja</strong> untuk akses seumur hidup tanpa langganan tersembunyi.</div>
+      </div>
+      <div class="accordion-item">
+        <button type="button" class="accordion-head" onclick="this.parentElement.classList.toggle('open')">
+          <span>Di manakah rekod tabiat saya disimpan?</span><span>▾</span>
+        </button>
+        <div class="accordion-body">100% rekod anda disimpan terus di dalam peranti anda secara peribadi (tiada pelayan luar yang mengintip data anda). Anda juga boleh eksport fail sandaran (Backup JSON) pada bila-bila masa.</div>
+      </div>
+      <div class="accordion-item">
+        <button type="button" class="accordion-head" onclick="this.parentElement.classList.toggle('open')">
+          <span>Bolehkah aplikasi ini digunakan tanpa internet?</span><span>▾</span>
+        </button>
+        <div class="accordion-body">Ya! Selepas dibuka di pelayar telefon (Chrome/Safari), pilih menu <em>Add to Home Screen</em> untuk menjadikannya seperti aplikasi rasmi di skrin utama telefon anda.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================================================================
+       APLIKASI UTAMA (APP SHELL)
+  ======================================================================= -->
+  <div class="app-shell" id="mainAppShell">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-logo">1%</div>
+        <div class="brand-text">
+          <h1 id="appBrandName">ATOM 1%</h1>
+          <span id="todayDateLabel">Memuatkan tarikh...</span>
+        </div>
+      </div>
+      <div class="top-actions">
+        <button class="icon-btn" id="soundToggleBtn" title="Bunyi Kesan">🔊</button>
+        <button class="icon-btn" id="themeToggleBtn" title="Tukar Tema">🌙</button>
+        <button class="plan-pill free" id="planPillBtn">UPGRADE PRO</button>
+      </div>
+    </header>
+
+    <!-- TAB 1: HARI INI -->
+    <section id="tab-today" class="tab-view active">
+      <div class="card identity-hero">
+        <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:8px;">
+          <div>
+            <div class="identity-label">Identiti Baharu Anda</div>
+            <div class="identity-statement" id="heroIdentityText">"Saya ialah individu yang konsisten 1% setiap hari."</div>
+          </div>
+          <button class="btn btn-ghost btn-sm" id="editIdentityBtn">Ubah</button>
+        </div>
+
+        <div class="progress-wrap">
+          <div class="progress-meta">
+            <span id="todayProgressLabel">0 daripada 0 tabiat selesai</span>
+            <span id="todayProgressPct" style="color:var(--primary)">0%</span>
+          </div>
+          <div class="progress-track">
+            <div class="progress-fill" id="todayProgressFill" style="width:0%"></div>
+          </div>
+        </div>
+
+        <div class="stats-grid">
+          <div class="stat-box">
+            <div class="stat-val" id="statCompound">1.00x</div>
+            <div class="stat-lbl">Kuasa Kompaun 1%</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-val" id="statStreak">0 🔥</div>
+            <div class="stat-lbl">Streak Harian</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-val" id="statVotes">0</div>
+            <div class="stat-lbl">Undian Identiti</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Date Switcher (Hari Ini vs Semalam Backfill) -->
+      <div class="date-switcher">
+        <button type="button" class="date-tab-btn active" id="btnDateToday" onclick="setActiveDateOffset(0)">📅 Hari Ini</button>
+        <button type="button" class="date-tab-btn" id="btnDateYesterday" onclick="setActiveDateOffset(1)">⏪ Semalam (Tanda Lewat)</button>
+      </div>
+      <div class="yesterday-notice" id="yesterdayNotice">
+        ⏪ Anda sedang melihat rekod <strong>Semalam</strong>. Lengkapkan tabiat yang tertinggal lewat malam tadi agar rantaian streak kekal tepat.
+      </div>
+
+      <!-- Low Energy 2-Minute Mode Banner -->
+      <div class="mode-banner" id="lowEnergyBanner">
+        <div>
+          <div style="font-size:13px; font-weight:800;">⚡ Mod Hari Penat (Peraturan 2-Minit)</div>
+          <div class="muted small">Kecilkan semua tabiat ke versi 2 minit supaya rantaian tidak putus.</div>
+        </div>
+        <label class="switch" aria-label="Aktifkan Mod 2 Minit">
+          <input type="checkbox" id="lowEnergyToggle" />
+          <span class="slider"></span>
+        </label>
+      </div>
+
+      <!-- Quota Indicator -->
+      <div class="quota-bar" id="freeQuotaBar">
+        <div>
+          <strong>Pelan Percuma:</strong> <span id="quotaText">0 / 3 Tabiat Aktif</span>
+        </div>
+        <button class="btn btn-accent btn-sm" onclick="openPaywall('had_tabiat')">Buka Tanpa Had</button>
+      </div>
+
+      <div class="card-header" style="margin-bottom:8px;">
+        <div class="card-title" id="habitListHeading">🎯 Tabiat Hari Ini</div>
+        <button class="btn btn-primary btn-sm" id="quickAddHabitBtn">+ Tabiat Baharu</button>
+      </div>
+
+      <div id="todayHabitList" class="habit-list"></div>
+
+      <div class="card" style="margin-top:14px;">
+        <div class="identity-label">Prinsip 1% Hari Ini</div>
+        <p id="dailyQuoteText" style="font-size:13px; font-weight:600; margin-top:4px;"></p>
+      </div>
+    </section>
+
+    <!-- TAB 2: ARKITEK TABIAT -->
+    <section id="tab-architect" class="tab-view">
+      <div class="subtabs">
+        <button class="subtab active" data-subtab="sub-builder">✨ Bina 4 Hukum</button>
+        <button class="subtab" data-subtab="sub-scorecard">📋 Kad Skor</button>
+        <button class="subtab" data-subtab="sub-bad">🛡️ Tabiat Buruk</button>
+        <button class="subtab" data-subtab="sub-blueprints">📚 12 Blueprint</button>
+      </div>
+
+      <div id="sub-builder" class="subtab-panel">
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title" id="builderFormTitle">✨ Bina Tabiat Mengikut 4 Hukum</div>
+            <button class="btn btn-ghost btn-sm" id="resetHabitFormBtn" style="display:none;">Batal Edit</button>
+          </div>
+          <form id="habitForm">
+            <input type="hidden" id="editHabitId" />
+
+            <div class="form-group">
+              <label class="form-label">Nama Tabiat Utama *</label>
+              <input type="text" id="hName" placeholder="Cth: Baca 10 muka surat buku" required maxlength="85" />
+            </div>
+
+            <div class="form-group">
+              <label class="form-label">Kategori Identiti</label>
+              <select id="hCategory">
+                <option value="Kesihatan & Tenaga">💪 Kesihatan & Tenaga</option>
+                <option value="Fokus & Kerjaya">🎯 Fokus & Kerjaya</option>
+                <option value="Ilmu & Minda">📚 Ilmu & Minda</option>
+                <option value="Rohani & Jiwa">🕌 Rohani & Jiwa</option>
+                <option value="Kewangan & Aset">💰 Kewangan & Aset</option>
+                <option value="Keluarga & Rumah">🏡 Keluarga & Rumah</option>
+              </select>
+            </div>
+
+            <div style="padding:12px; border-radius:12px; background:var(--bg-soft); border:1px solid var(--border); margin-bottom:12px;">
+              <div style="font-size:12px; font-weight:800; color:var(--primary); margin-bottom:8px;">HUKUM 1: JADIKAN IA JELAS (OBVIOUS)</div>
+              <div class="form-group">
+                <label class="form-label">Tindanan Tabiat (Habit Stacking)</label>
+                <input type="text" id="hStack" placeholder="Selepas saya [solat Subuh / minum kopi pagi]..." maxlength="110" />
+              </div>
+              <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
+                <div class="form-group" style="margin-bottom:0;">
+                  <label class="form-label">Masa Sasaran</label>
+                  <input type="time" id="hTime" value="07:00" />
+                </div>
+                <div class="form-group" style="margin-bottom:0;">
+                  <label class="form-label">Lokasi Spesifik</label>
+                  <input type="text" id="hLocation" placeholder="Cth: Meja ruang tamu" maxlength="60" />
+                </div>
+              </div>
+            </div>
+
+            <div style="padding:12px; border-radius:12px; background:var(--bg-soft); border:1px solid var(--border); margin-bottom:12px;">
+              <div style="font-size:12px; font-weight:800; color:var(--info); margin-bottom:8px;">HUKUM 2 & 3: MENARIK & MUDAH (2-MINIT)</div>
+              <div class="form-group">
+                <label class="form-label">Versi Peraturan 2-Minit (Wajib Sangat Mudah) *</label>
+                <input type="text" id="hTwoMin" placeholder="Cth: Buka buku dan baca 1 perenggan sahaja" required maxlength="95" />
+                <div class="form-hint">Digunakan apabila anda penat atau aktifkan Mod 2-Minit.</div>
+              </div>
+              <div class="form-group" style="margin-bottom:0;">
+                <label class="form-label">Persediaan Persekitaran (Kurangkan Geseran)</label>
+                <input type="text" id="hEnv" placeholder="Cth: Letak buku di atas bantal malam sebelum tidur" maxlength="95" />
+              </div>
+            </div>
+
+            <div style="padding:12px; border-radius:12px; background:var(--bg-soft); border:1px solid var(--border); margin-bottom:14px;">
+              <div style="font-size:12px; font-weight:800; color:var(--accent); margin-bottom:8px;">HUKUM 4: JADIKAN IA MEMUASKAN (SATISFYING)</div>
+              <div class="form-group" style="margin-bottom:0;">
+                <label class="form-label">Ganjaran Segera / Temptation Bundling</label>
+                <input type="text" id="hReward" placeholder="Cth: Minum kopi kegemaran selepas selesai" maxlength="95" />
+              </div>
+            </div>
+
+            <button type="submit" class="btn btn-primary btn-full" id="saveHabitBtn">Simpan Tabiat ke Sistem</button>
+          </form>
+        </div>
+
+        <div class="card" id="archivedHabitsCard" style="display:none;">
+          <div class="card-header" style="margin-bottom:8px;">
+            <div class="card-title">📦 Tabiat Diarkibkan</div>
+            <span class="chip" id="archivedCountChip">0</span>
+          </div>
+          <p class="muted small" style="margin-bottom:10px;">Tabiat arkib tidak muncul di senarai harian tetapi sejarah undian identitinya kekal terpelihara.</p>
+          <div id="archivedHabitsList"></div>
+        </div>
+      </div>
+
+      <div id="sub-scorecard" class="subtab-panel" style="display:none;">
+        <div class="card">
+          <div class="card-title">📋 Kad Skor Tabiat (Kesedaran Diri)</div>
+          <p class="muted" style="margin:6px 0 12px;">Senaraikan rutin harian anda dari bangun tidur hingga malam. Tandakan sama ada ia menyokong identiti baharu <strong>[+]</strong>, neutral <strong>[=]</strong>, atau merosakkan <strong>[-]</strong>.</p>
+          <div style="display:flex; gap:6px; margin-bottom:12px;">
+            <input type="text" id="scoreInput" placeholder="Cth: Semak telefon sejurus bangun tidur" />
+            <select id="scoreType" style="width:95px; flex-shrink:0;">
+              <option value="+">[+] Baik</option>
+              <option value="=">[=] Biasa</option>
+              <option value="-">[-] Buruk</option>
+            </select>
+            <button class="btn btn-primary btn-sm" id="addScoreBtn">Tambah</button>
+          </div>
+          <div id="scorecardList"></div>
+        </div>
+      </div>
+
+      <div id="sub-bad" class="subtab-panel" style="display:none;">
+        <div id="badHabitContent"></div>
+      </div>
+
+      <div id="sub-blueprints" class="subtab-panel" style="display:none;">
+        <div class="card">
+          <div class="card-title">📚 Pustaka 12 Blueprint Tabiat 1%</div>
+          <p class="muted" style="margin:6px 0 12px;">Pasang sistem tabiat siap guna mengikut gaya hidup Malaysia dengan 1 klik. Sistem menghalang duplikasi secara automatik.</p>
+          <div id="blueprintsList"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 3: ANALITIK & BUKTI -->
+    <section id="tab-analytics" class="tab-view">
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title">🟩 Peta Konsistensi 35 Hari</div>
+          <span class="chip green" id="consistencyRateChip">0% Konsisten</span>
+        </div>
+        <p class="muted small" id="consistencySubLabel">Jangan biarkan rantaian terputus 2 hari berturut-turut. Setiap petak hijau ialah bukti identiti baharu anda.</p>
+        <div class="heatmap-weekdays">
+          <span>Isn</span><span>Sel</span><span>Rab</span><span>Kha</span><span>Jum</span><span>Sab</span><span>Aha</span>
+        </div>
+        <div class="heatmap-grid" id="heatmapGrid"></div>
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-top:10px; font-size:11px; color:var(--text-muted);">
+          <span>Kurang</span>
+          <div style="display:flex; gap:4px; align-items:center;">
+            <span style="width:12px;height:12px;border-radius:3px;background:var(--bg-soft);border:1px solid var(--border);display:inline-block;"></span>
+            <span style="width:12px;height:12px;border-radius:3px;background:rgba(16,185,129,0.25);display:inline-block;"></span>
+            <span style="width:12px;height:12px;border-radius:3px;background:rgba(16,185,129,0.5);display:inline-block;"></span>
+            <span style="width:12px;height:12px;border-radius:3px;background:#10b981;display:inline-block;"></span>
+          </div>
+          <span>100% Selesai</span>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header" style="margin-bottom:6px;">
+          <div class="card-title">📈 Lembah Kekecewaan vs Kuasa 1%</div>
+          <button class="btn btn-ghost btn-sm" id="openShareCardBtn">📸 Kad Bukti (PRO)</button>
+        </div>
+        <p class="muted small">Hasil sebenar lambat muncul di awal (Lembah Kekecewaan), kemudian melonjak eksponen. Titik jingga menunjukkan kedudukan tepat anda sekarang.</p>
+        <div class="chart-box" id="compoundChartBox"></div>
+        <div class="stats-grid" style="margin-top:10px;">
+          <div class="stat-box">
+            <div class="stat-val" id="anBestStreak">0</div>
+            <div class="stat-lbl">Rekod Streak Terbaik</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-val" id="anTotalDays">0</div>
+            <div class="stat-lbl">Hari Aktif</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-val" id="anTotalCheckins">0</div>
+            <div class="stat-lbl">Jumlah Undian</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card" id="weeklyReviewCard"></div>
+    </section>
+
+    <!-- TAB 4: KONTRAK, LENCANA & BUKU POKET -->
+    <section id="tab-commit" class="tab-view">
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title">✍️ Kontrak Tabiat Digital</div>
+          <span class="chip blue">Hukum 4</span>
+        </div>
+        <p class="muted small" style="margin-bottom:12px;">Komitmen bertulis bersama rakan akauntabiliti meningkatkan peluang kejayaan secara drastik.</p>
+        <form id="contractForm">
+          <div class="form-group">
+            <label class="form-label">Ikrar Komitmen Saya</label>
+            <input type="text" id="cPromise" placeholder="Cth: Saya berikrar bersenam 15 minit setiap pagi selama 30 hari" required />
+          </div>
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
+            <div class="form-group">
+              <label class="form-label">Rakan Akauntabiliti</label>
+              <input type="text" id="cPartner" placeholder="Cth: Pasangan / Sahabat" required />
+            </div>
+            <div class="form-group">
+              <label class="form-label">Tarikh Tamat Cabaran</label>
+              <input type="date" id="cDate" required />
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Penalti Jika Gagal 2 Hari Berturut-turut</label>
+            <input type="text" id="cPenalty" placeholder="Cth: Belanja makan / Sedekah RM20" required />
+          </div>
+          <button type="submit" class="btn btn-primary btn-full">Tandatangan & Meterai Kontrak</button>
+        </form>
+        <div id="contractsList" style="margin-top:14px;"></div>
+      </div>
+
+      <div class="card">
+        <div class="card-title" style="margin-bottom:10px;">🏆 Lencana Evolusi Identiti</div>
+        <div class="badge-grid" id="badgeGrid"></div>
+      </div>
+
+      <div class="card">
+        <div class="card-title" style="margin-bottom:10px;">📖 Buku Poket 4 Hukum Perubahan</div>
+        <div id="playbookAccordion"></div>
+      </div>
+    </section>
+
+    <!-- TAB 5: TETAPAN, DATA & AKSES PRO -->
+    <section id="tab-settings" class="tab-view">
+      <div class="card" id="settingsPlanCard"></div>
+
+      <div class="card">
+        <div class="card-title" style="margin-bottom:8px;">💾 Sandaran & Eksport Data</div>
+        <p class="muted small" style="margin-bottom:12px;">Semua data anda disimpan terus di dalam peranti secara peribadi (100% privasi tanpa pelayan pihak ketiga).</p>
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
+          <button class="btn btn-ghost" id="exportJsonBtn">⬇️ Eksport Backup</button>
+          <button class="btn btn-ghost" id="importJsonBtn">⬆️ Pulihkan Backup</button>
+          <button class="btn btn-ghost" id="exportCsvBtn">📊 Laporan CSV (PRO)</button>
+          <button class="btn btn-ghost" id="replayOnboardBtn">🧭 Ulang Onboarding</button>
+        </div>
+        <input type="file" id="importFileInput" accept=".json" style="display:none;" />
+      </div>
+
+      <div class="card">
+        <div class="card-title" style="margin-bottom:8px;">🛡️ Privasi, Terma & Reset</div>
+        <p class="muted small" style="margin-bottom:12px;">Aplikasi ini tidak mengumpul data peribadi anda ke mana-mana pelayan luar. Anda memegang kawalan penuh ke atas rekod anda.</p>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <button class="btn btn-ghost btn-sm" id="openPrivacyBtn">Dasar Privasi & Terma</button>
+          <button class="btn btn-ghost btn-sm" id="viewLandingBtn">Lihat Halaman Utama</button>
+          <button class="btn btn-danger btn-sm" id="resetAllDataBtn">Padam Semua Data</button>
+        </div>
+      </div>
+
+      <div class="footer-note" id="versionFooter">
+        ATOM 1% v3.0 • Sistem Tabiat Harian • Dibina untuk Konsistensi Sebenar
+      </div>
+    </section>
+  </div>
+
+  <!-- BOTTOM NAVIGATION -->
+  <nav class="bottom-nav" id="bottomNav" aria-label="Navigasi Utama">
+    <button class="nav-item active" data-tab="tab-today"><span class="nav-ico">🎯</span>Hari Ini</button>
+    <button class="nav-item" data-tab="tab-architect"><span class="nav-ico">🛠️</span>Arkitek</button>
+    <button class="nav-item" data-tab="tab-analytics"><span class="nav-ico">📈</span>Analitik</button>
+    <button class="nav-item" data-tab="tab-commit"><span class="nav-ico">✍️</span>Kontrak</button>
+    <button class="nav-item" data-tab="tab-settings"><span class="nav-ico">⚙️</span>Akses</button>
+  </nav>
+
+  <!-- MODAL 1: ONBOARDING -->
+  <div class="modal-backdrop" id="onboardingModal">
+    <div class="modal">
+      <div class="onboard-step active" id="obStep1">
+        <div class="identity-label">Langkah 1 daripada 3</div>
+        <h2 style="font-size:20px; margin-bottom:6px;">Siapa yang anda mahu jadi?</h2>
+        <p class="muted">Perubahan berkekalan bukan bermula dengan sasaran, tetapi dengan <strong>Identiti</strong>. Pilih identiti fokus pertama anda:</p>
+        <div class="choice-grid" id="obIdentityChoices">
+          <button type="button" class="choice-btn selected" data-val="Individu yang berdisiplin, fokus dan menunaikan janji pada diri sendiri">🎯 Disiplin & Fokus</button>
+          <button type="button" class="choice-btn" data-val="Orang yang sihat, cergas dan menjaga tubuh setiap hari">💪 Sihat & Bertenaga</button>
+          <button type="button" class="choice-btn" data-val="Hamba yang menjaga solat, zikir dan ketenangan jiwa setiap hari">🕌 Istiqamah & Tenang</button>
+          <button type="button" class="choice-btn" data-val="Pembaca dan pembelajar sepanjang hayat yang berkembang 1% sehari">📚 Pembelajar Hebat</button>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Atau tulis identiti anda sendiri:</label>
+          <input type="text" id="obCustomIdentity" placeholder="Saya ialah seorang yang..." />
+        </div>
+        <button class="btn btn-primary btn-full" onclick="nextOnboardStep(2)">Teruskan →</button>
+      </div>
+
+      <div class="onboard-step" id="obStep2">
+        <div class="identity-label">Langkah 2 daripada 3</div>
+        <h2 style="font-size:20px; margin-bottom:6px;">Pilih 1 hingga 3 Tabiat Mikro Pertama</h2>
+        <p class="muted">Mulakan dengan versi <strong>2-Minit</strong> supaya otak tidak rasa terbeban. Anda boleh ubah bila-bila masa.</p>
+        <div class="choice-grid" id="obHabitChoices" style="grid-template-columns:1fr;">
+          <button type="button" class="choice-btn selected" data-idx="0">💧 Minum 1 gelas air kosong sejurus bangun tidur (1 minit)</button>
+          <button type="button" class="choice-btn selected" data-idx="1">📖 Baca 2 muka surat buku / ilmu bermanfaat (2 minit)</button>
+          <button type="button" class="choice-btn" data-idx="2">🏃‍♂️ Senaman ringan / regangan 5 minit setiap pagi (2 minit)</button>
+          <button type="button" class="choice-btn" data-idx="3">📵 Letak telefon jauh 15 minit sebelum tidur (2 minit)</button>
+        </div>
+        <div style="display:flex; gap:8px;">
+          <button class="btn btn-ghost" onclick="nextOnboardStep(1)">← Kembali</button>
+          <button class="btn btn-primary" style="flex:1;" onclick="nextOnboardStep(3)">Lihat Kuasa 1% →</button>
+        </div>
+      </div>
+
+      <div class="onboard-step" id="obStep3">
+        <div class="identity-label">Langkah 3 daripada 3</div>
+        <h2 style="font-size:20px; margin-bottom:6px;">Matematik Ubah Hidup 1%</h2>
+        <p class="muted">Jika anda jadi 1% lebih baik setiap hari selama setahun, anda tidak menjadi 365% lebih baik—anda menjadi <strong>37.78 KALI GANDA</strong> lebih baik.</p>
+        <div class="pro-card" style="text-align:center;">
+          <div style="font-size:13px; color:var(--text-muted);">1.01<sup>365</sup> =</div>
+          <div style="font-size:38px; font-weight:900; color:var(--primary); line-height:1.1;">37.78×</div>
+          <div style="font-size:12px; color:var(--text-muted); margin-top:4px;">Berbanding 0.99<sup>365</sup> = <strong>0.03×</strong> jika terus bertangguh</div>
+        </div>
+        <p class="muted small" style="margin-bottom:14px;">Setiap kali anda tanda satu tabiat hari ini, anda memberi <strong>1 undian baharu</strong> kepada identiti yang anda impikan.</p>
+        <button class="btn btn-primary btn-full" id="finishOnboardBtn">🚀 Mula Hari Pertama Saya</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL 2: PEMASA 2-MINIT / FOKUS -->
+  <div class="modal-backdrop" id="timerModal">
+    <div class="modal" style="text-align:center;">
+      <div class="modal-head">
+        <strong id="timerHabitTitle">Pemasa Peraturan 2-Minit</strong>
+        <button class="modal-close" onclick="closeModal('timerModal'); stopTimer();">✕</button>
+      </div>
+      <p class="muted small" id="timerHabitSub">Mulakan sahaja selama 2 minit. Bahagian paling sukar ialah bermula.</p>
+
+      <div style="display:flex; justify-content:center; gap:6px; margin-top:12px;">
+        <button class="btn btn-ghost btn-sm timer-preset" data-sec="120">2 Minit</button>
+        <button class="btn btn-ghost btn-sm timer-preset" data-sec="300">5 Minit</button>
+        <button class="btn btn-ghost btn-sm timer-preset" data-sec="900">15 Minit</button>
+      </div>
+
+      <div class="timer-display" id="timerRing" style="--deg:360deg;">
+        <div class="timer-inner">
+          <div class="timer-num" id="timerNum">02:00</div>
+          <div class="small muted" id="timerStateLbl">Sedia</div>
+        </div>
+      </div>
+
+      <div style="display:flex; gap:8px;">
+        <button class="btn btn-primary" style="flex:1;" id="timerStartBtn">▶ Mula</button>
+        <button class="btn btn-ghost" id="timerResetBtn">↺ Semula</button>
+      </div>
+      <button class="btn btn-accent btn-full" style="margin-top:8px;" id="timerCompleteBtn">✓ Selesai & Tanda Tabiat Ini</button>
+    </div>
+  </div>
+
+  <!-- MODAL 3: PAYWALL & KOD PRO -->
+  <div class="modal-backdrop" id="paywallModal">
+    <div class="modal">
+      <div class="modal-head">
+        <div>
+          <span class="chip amber">AKSES PENUH SEUMUR HIDUP</span>
+          <h2 style="font-size:19px; margin-top:4px;">Naik Taraf ke ATOM 1% PRO</h2>
+        </div>
+        <button class="modal-close" onclick="closeModal('paywallModal')">✕</button>
+      </div>
+
+      <p class="muted small" id="paywallContextMsg">Buka potensi penuh sistem perubahan hidup anda tanpa sekatan bulanan.</p>
+
+      <div class="pro-card">
+        <div style="display:flex; align-items:baseline; justify-content:space-between;">
+          <div>
+            <span style="font-size:28px; font-weight:900; color:var(--primary);" id="pwPrice">RM29</span>
+            <span style="font-size:13px; text-decoration:line-through; color:var(--text-muted); margin-left:6px;" id="pwOldPrice">RM79</span>
+          </div>
+          <span class="chip green">Bayar Sekali Sahaja</span>
+        </div>
+        <ul class="pro-list">
+          <li><strong>Tabiat Tanpa Had</strong> (Pelan Percuma had 3 tabiat aktif)</li>
+          <li><strong>Modul Pemecah Tabiat Buruk V2</strong> (4 Hukum Songsang + Log Pencetus)</li>
+          <li><strong>Semakan Mingguan 1%</strong> (Audit kemajuan & geseran mingguan)</li>
+          <li><strong>12 Blueprint Tabiat Lengkap</strong> (Gaya Hidup Malaysia 1-Klik)</li>
+          <li><strong>Peta Konsistensi 35 Hari Penuh</strong> & Eksport Laporan CSV</li>
+          <li><strong>Penjana Kad Bukti Identiti PNG</strong> + Kontrak Tanpa Had</li>
+        </ul>
+        <a id="paywallBuyBtn" href="#" target="_blank" rel="noopener" class="btn btn-primary btn-full" style="font-size:14px; padding:12px;">🔓 Dapatkan Kod Akses PRO Sekarang</a>
+        <div style="text-align:center; font-size:11px; color:var(--text-muted); margin-top:8px;">
+          🔒 Bayaran selamat • Tiada caj bulanan tersembunyi • Akses serta-merta
+        </div>
+      </div>
+
+      <div style="border-top:1px solid var(--border); padding-top:14px; margin-top:14px;">
+        <label class="form-label">Sudah ada Kod Akses PRO?</label>
+        <div style="display:flex; gap:8px;">
+          <input type="text" id="proCodeInput" placeholder="Masukkan kod akses anda" style="text-transform:uppercase;" />
+          <button class="btn btn-accent" id="redeemCodeBtn">Aktifkan</button>
+        </div>
+        <div class="form-hint" id="proCodeFeedback">Kod akses dihantar serta-merta selepas pembayaran disahkan.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL 4: EDIT IDENTITI -->
+  <div class="modal-backdrop" id="identityModal">
+    <div class="modal">
+      <div class="modal-head">
+        <strong>Kemaskini Identiti Baharu</strong>
+        <button class="modal-close" onclick="closeModal('identityModal')">✕</button>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Saya ialah seorang yang...</label>
+        <textarea id="identityEditInput" placeholder="Cth: Menepati janji pada diri sendiri, cergas dan produktif setiap hari."></textarea>
+      </div>
+      <button class="btn btn-primary btn-full" id="saveIdentityBtn">Simpan Identiti</button>
+    </div>
+  </div>
+
+  <!-- MODAL 5: PRIVASI & TERMA -->
+  <div class="modal-backdrop" id="privacyModal">
+    <div class="modal">
+      <div class="modal-head">
+        <strong>Dasar Privasi & Terma Penggunaan</strong>
+        <button class="modal-close" onclick="closeModal('privacyModal')">✕</button>
+      </div>
+      <div style="font-size:13px; color:var(--text-muted); display:flex; flex-direction:column; gap:10px;">
+        <p><strong>1. Privasi Storan Tempatan:</strong> Semua rekod tabiat, kontrak, dan jurnal anda disimpan 100% di dalam storan pelayar peranti anda (<code>localStorage</code>). Tiada data peribadi dihantar atau dijual kepada pihak ketiga.</p>
+        <p><strong>2. Sandaran Data:</strong> Anda digalakkan membuat salinan sandaran (<em>Eksport Backup</em>) secara berkala sekiranya ingin bertukar telefon atau memadam cache pelayar.</p>
+        <p><strong>3. Akses PRO:</strong> Pembayaran sekali sahaja memberi akses penuh ke semua ciri PRO pada peranti anda melalui kod pengaktifan rasmi.</p>
+        <p><strong>4. Penafian:</strong> Aplikasi ini adalah alat produktiviti dan pembinaan disiplin kendiri yang diinspirasikan daripada konsep sains perubahan tabiat. Ia bukan nasihat perubatan atau terapi klinikal.</p>
+      </div>
+      <button class="btn btn-primary btn-full" style="margin-top:14px;" onclick="closeModal('privacyModal')">Faham</button>
+    </div>
+  </div>
+
+  <!-- MODAL 6: CUSTOM CONFIRMATION MODAL -->
+  <div class="modal-backdrop" id="confirmModal">
+    <div class="modal" style="max-width:400px;">
+      <div class="modal-head">
+        <strong id="confirmTitle">Pengesahan Tindakan</strong>
+        <button class="modal-close" onclick="closeModal('confirmModal')">✕</button>
+      </div>
+      <p class="muted" id="confirmMessage" style="margin-bottom:16px;"></p>
+      <div style="display:flex; gap:8px;">
+        <button class="btn btn-ghost" style="flex:1;" onclick="closeModal('confirmModal')">Batal</button>
+        <button class="btn btn-danger" style="flex:1;" id="confirmOkBtn">Teruskan</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL 7: REKOD TERGELINCIR TABIAT BURUK -->
+  <div class="modal-backdrop" id="slipModal">
+    <div class="modal">
+      <div class="modal-head">
+        <strong>⚠️ Analisis Punca Tergelincir</strong>
+        <button class="modal-close" onclick="closeModal('slipModal')">✕</button>
+      </div>
+      <p class="muted small" style="margin-bottom:12px;">Tergelincir sekali bukan kegagalan — ia ialah <strong>data</strong> untuk membaiki sistem persekitaran anda.</p>
+      <form id="slipForm">
+        <input type="hidden" id="slipBadHabitId" />
+        <div class="form-group">
+          <label class="form-label">Apa pencetus utama yang berlaku tadi? *</label>
+          <input type="text" id="slipTriggerInput" placeholder="Cth: Penat balik kerja, telefon ada di sebelah sofa" required />
+        </div>
+        <div class="form-group">
+          <label class="form-label">Pelarasan 1% supaya esok tidak berulang *</label>
+          <input type="text" id="slipFixInput" placeholder="Cth: Letak telefon terus di rak luar bilik jam 9 malam" required />
+        </div>
+        <button type="submit" class="btn btn-primary btn-full">Simpan Pengajaran & Reset Hari</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL 8: PENJANA KAD BUKTI IDENTITI -->
+  <div class="modal-backdrop" id="shareCardModal">
+    <div class="modal" style="text-align:center;">
+      <div class="modal-head">
+        <strong>📸 Kad Bukti Identiti 1%</strong>
+        <button class="modal-close" onclick="closeModal('shareCardModal')">✕</button>
+      </div>
+      <p class="muted small">Kongsi pencapaian anda ke WhatsApp Status atau IG Story sebagai komitmen identiti baharu.</p>
+      <canvas id="shareCardCanvas" width="720" height="900" style="display:none;"></canvas>
+      <img id="shareCardPreview" class="share-preview-img" alt="Pratonton Kad Bukti Identiti" />
+      <div style="display:flex; gap:8px;">
+        <button class="btn btn-primary" style="flex:1;" id="downloadShareCardBtn">⬇️ Muat Turun PNG</button>
+        <button class="btn btn-accent" style="flex:1;" id="nativeShareCardBtn">📲 Kongsi</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL 9: PANEL PEMILIK RAHSIA (KETIK FOOTER VERSI 7X) -->
+  <div class="modal-backdrop" id="adminModal">
+    <div class="modal">
+      <div class="modal-head">
+        <strong>🔧 Panel Pemilik (Owner Back-Office)</strong>
+        <button class="modal-close" onclick="closeModal('adminModal')">✕</button>
+      </div>
+      <div id="adminLockView">
+        <p class="muted small" style="margin-bottom:10px;">Masukkan PIN Pemilik untuk menguji mod Percuma/PRO atau menjana hash SHA-256 kod akses baharu.</p>
+        <div style="display:flex; gap:8px;">
+          <input type="password" id="adminPinInput" placeholder="Masukkan PIN Pemilik" />
+          <button class="btn btn-primary" id="adminUnlockBtn">Masuk</button>
+        </div>
+      </div>
+      <div id="adminPanelView" style="display:none;">
+        <div class="pro-card" style="margin-top:0;">
+          <div style="font-size:12px; font-weight:800; color:var(--primary); margin-bottom:6px;">STATUS SIMULASI SEMASA</div>
+          <p class="small">Mod Semasa: <strong id="adminCurrentPlan">FREE</strong></p>
+          <div style="display:flex; gap:8px; margin-top:10px;">
+            <button class="btn btn-primary btn-sm" id="adminForceProBtn">Tukar ke PRO</button>
+            <button class="btn btn-ghost btn-sm" id="adminForceFreeBtn">Tukar ke FREE</button>
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Penjana Hash SHA-256 (Untuk Kod PRO / PIN Baharu):</label>
+          <div style="display:flex; gap:6px; margin-bottom:6px;">
+            <input type="text" id="adminHashInput" placeholder="Taip kod baharu (cth: VIPRAYA26)" style="text-transform:uppercase;" />
+            <button class="btn btn-accent btn-sm" id="adminGenHashBtn">Jana</button>
+          </div>
+          <input type="text" id="adminHashOutput" readonly placeholder="Hash SHA-256 akan terpapar di sini" style="font-family:monospace; font-size:11px;" />
+        </div>
+        <div class="form-group">
+          <label class="form-label">Pautan Pembayaran Semasa:</label>
+          <div id="adminPayLinkBox" style="background:var(--bg-soft); padding:10px; border-radius:10px; border:1px solid var(--border); font-size:12px; word-break:break-all;"></div>
+        </div>
+        <p class="muted small">Tip Keselamatan: Kod PRO disahkan melalui hash SHA-256 dalam <code>APP_CONFIG.kodAksesProHashes</code> supaya tidak terdedah secara teks biasa.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST -->
+  <div class="toast" id="toastEl"></div>
+
+  <script>
+    /* =========================================================================
+       KONFIGURASI PEMILIK APLIKASI (UBAH DI SINI SAHAJA SEBELUM JUAL)
+       ========================================================================= */
+    const APP_CONFIG = {
+      namaApp: "ATOM 1%",
+      hargaPro: "RM29",
+      hargaAsal: "RM79",
+      hadTabiatPercuma: 3,
+      // Gantikan pautan di bawah dengan pautan ToyyibPay, Billplz, Gumroad, atau WhatsApp sebenar anda:
+      linkBayaran: "https://toyyibpay.com/GANTI-KOD-BIL-ANDA-ATAU-LINK-WHATSAPP",
+      // Hash SHA-256 bagi Kod Akses PRO (Guna Penjana Hash di Panel Pemilik untuk tambah kod baharu):
+      kodAksesProHashes: [
+        "0f5ed0b54dff973271acd1752c0cf305f621cc3e7b267402ab9678178412cac4",
+        "535e08f420b06bbe143f7e0173ade75349c52c99404e510b1afb08c5fd9c54f8",
+        "82f7f5da8767718d8d2eee8b02df517b053ae41b08e898ade2b5a2ae2c967ce9",
+        "bfd08a68c514206e77b52321df432f60551c64c609827b2a88abc86c64753d63"
+      ],
+      // Hash SHA-256 bagi PIN Panel Pemilik (Ketik teks versi di bahagian bawah Tab Akses sebanyak 7 kali):
+      pinAdminHash: "158a323a7ba44870f23d96f1516dd70aa48e9a72db4ebb026b0a89e212a208ab"
+    };
+
+    /* =========================================================================
+       PWA MANIFEST DINAMIK (ADD TO HOME SCREEN)
+       ========================================================================= */
+    (function injectManifest() {
+      try {
+        const svgIcon = "data:image/svg+xml," + encodeURIComponent(
+          "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'><rect width='512' height='512' rx='112' fill='#10b981'/><circle cx='256' cy='256' r='82' fill='#0b1120'/><circle cx='256' cy='256' r='176' fill='none' stroke='#0b1120' stroke-width='30' stroke-dasharray='56 40'/></svg>"
+        );
+        const manifest = {
+          name: `${APP_CONFIG.namaApp} — Sistem Tabiat 1%`,
+          short_name: APP_CONFIG.namaApp,
+          description: "Sistem bina tabiat harian 1% lebih baik setiap hari.",
+          start_url: ".",
+          display: "standalone",
+          background_color: "#0b1120",
+          theme_color: "#0b1120",
+          icons: [{ src: svgIcon, sizes: "512x512", type: "image/svg+xml", purpose: "any maskable" }]
+        };
+        const blob = new Blob([JSON.stringify(manifest)], { type: "application/manifest+json" });
+        const link = document.createElement("link");
+        link.rel = "manifest";
+        link.href = URL.createObjectURL(blob);
+        document.head.appendChild(link);
+      } catch (e) {}
+    })();
+
+    /* =========================================================================
+       ENJIN SHA-256 (WEB CRYPTO + FALLBACK PURE-JS UNTUK FILE:// OFFLINE)
+       ========================================================================= */
+    async function sha256Hex(message) {
+      const msg = String(message || "");
+      if (window.crypto && window.crypto.subtle) {
+        try {
+          const buf = new TextEncoder().encode(msg);
+          const hashBuf = await crypto.subtle.digest("SHA-256", buf);
+          return Array.from(new Uint8Array(hashBuf)).map(b => b.toString(16).padStart(2, "0")).join("");
+        } catch (e) {}
+      }
+      return sha256Fallback(msg);
+    }
+
+    function sha256Fallback(ascii) {
+      function rightRotate(v, a) { return (v >>> a) | (v << (32 - a)); }
+      const mathPow = Math.pow, maxWord = mathPow(2, 32);
+      let result = "", words = [], asciiBitLength = ascii.length * 8;
+      let hash = [], k = [], primeCounter = 0;
+      const isComposite = {};
+      for (let candidate = 2; primeCounter < 64; candidate++) {
+        if (!isComposite[candidate]) {
+          for (let i = 0; i < 313; i += candidate) isComposite[i] = candidate;
+          hash[primeCounter] = (mathPow(candidate, 0.5) * maxWord) | 0;
+          k[primeCounter++] = (mathPow(candidate, 1 / 3) * maxWord) | 0;
+        }
+      }
+      ascii += "\x80";
+      while (ascii.length % 64 - 56) ascii += "\x00";
+      for (let i = 0; i < ascii.length; i++) {
+        const j = ascii.charCodeAt(i);
+        words[i >> 2] |= j << ((3 - i) % 4) * 8;
+      }
+      words[words.length] = (asciiBitLength / maxWord) | 0;
+      words[words.length] = asciiBitLength;
+      for (let j = 0; j < words.length;) {
+        const w = words.slice(j, j += 16), oldHash = hash.slice(0);
+        hash = hash.slice(0, 8);
+        for (let i = 0; i < 64; i++) {
+          const w15 = w[i - 15], w2 = w[i - 2];
+          const a = hash[0], e = hash[4];
+          const temp1 = hash[7]
+            + (rightRotate(e, 6) ^ rightRotate(e, 11) ^ rightRotate(e, 25))
+            + ((e & hash[5]) ^ ((~e) & hash[6]))
+            + k[i]
+            + (w[i] = (i < 16) ? w[i] : (
+              w[i - 16]
+              + (rightRotate(w15, 7) ^ rightRotate(w15, 18) ^ (w15 >>> 3))
+              + w[i - 7]
+              + (rightRotate(w2, 17) ^ rightRotate(w2, 19) ^ (w2 >>> 10))
+            ) | 0);
+          const temp2 = (rightRotate(a, 2) ^ rightRotate(a, 13) ^ rightRotate(a, 22))
+            + ((a & hash[1]) ^ (a & hash[2]) ^ (hash[1] & hash[2]));
+          hash = [(temp1 + temp2) | 0].concat(hash);
+          hash[4] = (hash[4] + temp1) | 0;
+        }
+        for (let i = 0; i < 8; i++) hash[i] = (hash[i] + oldHash[i]) | 0;
+      }
+      for (let i = 0; i < 8; i++) {
+        for (let j = 3; j + 1; j--) {
+          const b = (hash[i] >> (j * 8)) & 255;
+          result += ((b < 16) ? "0" : "") + b.toString(16);
+        }
+      }
+      return result;
+    }
+
+    /* =========================================================================
+       DATA TEMPLAT & KANDUNGAN TERAS (12 BLUEPRINT LENGKAP)
+       ========================================================================= */
+    const DAILY_QUOTES = [
+      "Anda tidak naik ke tahap matlamat anda. Anda jatuh ke tahap sistem anda.",
+      "Setiap tindakan yang anda lakukan ialah undian untuk jenis manusia yang anda mahu jadi.",
+      "Tabiat ialah faedah kompaun bagi pembaikan diri. 1% lebih baik setiap hari = 37x setahun.",
+      "Peraturan 2-Minit: Apabila memulakan tabiat baharu, ia mesti mengambil masa kurang daripada dua minit.",
+      "Jangan pernah terlepas dua kali berturut-turut. Terlepas sekali ialah kemalangan; dua kali ialah permulaan tabiat baharu.",
+      "Persekitaran ialah tangan halimunan yang membentuk tingkah laku manusia. Susun bilik anda untuk kemenangan.",
+      "Profesional berpegang pada jadual; amatur menunggu mood dan inspirasi datang.",
+      "Kejayaan ialah hasil daripada tabiat harian, bukan perubahan sekali seumur hidup."
+    ];
+
+    const ONBOARD_PRESETS = [
+      { name: "Minum 1 gelas air kosong selepas bangun tidur", category: "Kesihatan & Tenaga", stack: "Selepas bangun tidur & basuh muka", time: "06:15", location: "Dapur", twoMin: "Tuang & minum 3 teguk air kosong", env: "Letak botol air siap diisi di sebelah katil malam tadi", reward: "Rasa segar dan cergas segera" },
+      { name: "Baca buku ilmu sekurang-kurangnya 10 muka surat", category: "Ilmu & Minda", stack: "Selepas minum pagi / sebelum tidur", time: "21:30", location: "Sudut bacaan", twoMin: "Buka buku dan baca 1 perenggan sahaja", env: "Letak buku di atas bantal setiap pagi", reward: "Tanda kemajuan dan nikmati waktu tenang" },
+      { name: "Senaman ringan / berjalan pantas 15 minit", category: "Kesihatan & Tenaga", stack: "Selepas tukar pakaian pagi", time: "07:00", location: "Luar rumah / Ruang tamu", twoMin: "Pakai kasut sukan & buat 5 kali regangan", env: "Susun kasut dan baju sukan depan pintu malam sebelumnya", reward: "Mandi segar + lagu kegemaran" },
+      { name: "Bebas skrin telefon 30 minit sebelum tidur", category: "Fokus & Kerjaya", stack: "Selepas jam 10:30 malam", time: "22:30", location: "Bilik tidur", twoMin: "Cas telefon di luar jangkauan katil", env: "Letak pengecas di meja jauh dari katil", reward: "Tidur nyenyak & bangun lebih bertenaga" }
+    ];
+
+    const BLUEPRINTS = [
+      { id: "bp1", free: true, title: "Mula Pagi 1% (Tanpa Sentuh Telefon)", cat: "Fokus & Kerjaya", desc: "Elak skrol pagi, minum air dan tulis 1 keutamaan hari ini.", habit: { name: "Tulis 1 keutamaan terpenting hari ini sebelum buka media sosial", category: "Fokus & Kerjaya", stack: "Selepas solat Subuh & minum air", time: "06:30", location: "Meja kerja", twoMin: "Tulis 1 perkara utama dalam nota", env: "Biarkan telefon dalam mod kapal terbang hingga jam 7 pagi", reward: "Boleh minum kopi kegemaran selepas siap" } },
+      { id: "bp2", free: true, title: "Pembaca Konsisten 12 Buku Setahun", cat: "Ilmu & Minda", desc: "Baca 10 muka surat sehari dengan pencetus waktu malam.", habit: { name: "Baca 10 muka surat buku bukan fiksyen", category: "Ilmu & Minda", stack: "Selepas naik ke katil waktu malam", time: "22:00", location: "Bilik tidur", twoMin: "Baca 1 halaman sahaja", env: "Letak buku di atas bantal sebelum keluar kerja", reward: "Catat 1 pengajaran baharu" } },
+      { id: "bp3", free: true, title: "Istiqamah Zikir & Doa Pagi", cat: "Rohani & Jiwa", desc: "Tenangkan hati sebelum memulakan kesibukan kerja.", habit: { name: "Baca Al-Mathurat ringkas / zikir pagi", category: "Rohani & Jiwa", stack: "Selepas memberi salam solat Subuh", time: "06:15", location: "Atas sejadah", twoMin: "Baca 3 kali istighfar & doa pagi", env: "Sediakan buku kecil zikir di tepi sejadah", reward: "Jiwa lebih lapang menghadapi hari" } },
+      { id: "bp4", free: false, title: "Kurus Sihat 1% (Tanpa Diet Ekstrem)", cat: "Kesihatan & Tenaga", desc: "Berjalan 5,000 langkah & kurangkan minuman bergula.", habit: { name: "Berjalan pantas 20 minit / 5,000 langkah", category: "Kesihatan & Tenaga", stack: "Selepas pulang kerja jam 5:30 petang", time: "17:45", location: "Taman / Sekitar rumah", twoMin: "Pakai kasut & berjalan 2 minit di luar pintu", env: "Sediakan kasut sukan di hadapan pintu", reward: "Dengar podcast kegemaran hanya semasa berjalan" } },
+      { id: "bp5", free: false, title: "Kemas Rumah 5-Minit Reset Malam", cat: "Keluarga & Rumah", desc: "Bangun pagi dengan rumah yang kemas dan tenang.", habit: { name: "Reset ruang tamu & sinki dapur sebelum tidur", category: "Keluarga & Rumah", stack: "Selepas makan malam selesai", time: "21:00", location: "Dapur & Ruang Tamu", twoMin: "Basuh 2 pinggan atau kemas 1 meja sahaja", env: "Sediakan bakul barang kecil di ruang tamu", reward: "Rehat tanpa rasa bersalah" } },
+      { id: "bp6", free: false, title: "Tabung Kecemasan Automatik", cat: "Kewangan & Aset", desc: "Asingkan simpanan mikro setiap hari tanpa terasa berat.", habit: { name: "Catat perbelanjaan hari ini & simpan RM5", category: "Kewangan & Aset", stack: "Selepas sampai rumah waktu petang", time: "20:00", location: "Meja / Telefon", twoMin: "Masukkan RM1 ke tabung / pindah RM5", env: "Letak tabung lutsinar di tempat mudah nampak", reward: "Lihat jumlah simpanan semakin meningkat" } },
+      { id: "bp7", free: false, title: "Fokus Kerja Dalam (Deep Work 45m)", cat: "Fokus & Kerjaya", desc: "Siapkan kerja paling penting tanpa gangguan notifikasi.", habit: { name: "45 minit kerja fokus tanpa sentuh telefon", category: "Fokus & Kerjaya", stack: "Selepas duduk di meja kerja pagi", time: "09:00", location: "Meja kerja", twoMin: "Aktifkan mod Senyap & fokus 2 minit pertama", env: "Tutup semua tab tidak berkaitan & terbalikkan telefon", reward: "Rehat 10 minit & semak mesej selepas selesai" } },
+      { id: "bp8", free: false, title: "Masa Kualiti Tanpa Skrin Bersama Keluarga", cat: "Keluarga & Rumah", desc: "Hadir sepenuhnya bersama pasangan dan anak-anak.", habit: { name: "30 minit berbual mesra tanpa telefon di tangan", category: "Keluarga & Rumah", stack: "Selepas solat Maghrib / makan malam", time: "20:15", location: "Ruang tamu", twoMin: "Letak telefon di bilik lain & tanya khabar pasangan", env: "Sediakan zon letak telefon jauh dari sofa", reward: "Hubungan lebih erat dan harmoni" } },
+      { id: "bp9", free: false, title: "Tadabbur 1 Halaman Al-Quran Sehari", cat: "Rohani & Jiwa", desc: "Konsisten walaupun sedikit namun berterusan.", habit: { name: "Baca 1 muka surat Al-Quran berserta terjemahan", category: "Rohani & Jiwa", stack: "Selepas solat Maghrib", time: "19:30", location: "Ruang solat", twoMin: "Baca 3 ayat berserta maksudnya", env: "Letak Al-Quran terjemahan terbuka dengan penanda", reward: "Hati tenang dan diberkati" } },
+      { id: "bp10", free: false, title: "Bina Kemahiran Bernilai Tinggi (30m)", cat: "Ilmu & Minda", desc: "Pelaburan 30 minit sehari untuk naikkan pendapatan masa depan.", habit: { name: "Latihan kemahiran baharu (coding/bisnes/bahasa) 30 minit", category: "Ilmu & Minda", stack: "Selepas anak tidur / jam 9 malam", time: "21:15", location: "Ruang kerja", twoMin: "Buka bahan pembelajaran & tonton 2 minit", env: "Sediakan nota & link pembelajaran siap dibuka", reward: "Tandakan kemajuan projek peribadi" } },
+      { id: "bp11", free: false, title: "Solat Awal Waktu (Keutamaan Harian)", cat: "Rohani & Jiwa", desc: "Berhenti kerja serta-merta apabila azan berkumandang.", habit: { name: "Segera ambil wuduk & solat fardu di awal waktu", category: "Rohani & Jiwa", stack: "Sebaik sahaja azan / peringatan waktu solat berbunyi", time: "13:15", location: "Surau / Ruang solat", twoMin: "Berdiri dari kerusi dan terus menuju tempat wuduk", env: "Sediakan pakaian solat bersih di pejabat / beg", reward: "Fokus kerja selepas solat lebih tenang" } },
+      { id: "bp12", free: false, title: "Detoks Gula & Air Kosong 2 Liter", cat: "Kesihatan & Tenaga", desc: "Elak mengantuk waktu petang dan tingkatkan tenaga badan.", habit: { name: "Minum 2 liter air kosong & elak minuman manis hari ini", category: "Kesihatan & Tenaga", stack: "Setiap kali selesai waktu makan utama", time: "12:30", location: "Meja kerja / Dapur", twoMin: "Isi penuh botol air 1 liter & minum 5 teguk", env: "Letak botol air besar terus di sebelah tangan semasa bekerja", reward: "Badan lebih ringan dan tidur lebih lena" } }
+    ];
+
+    const PLAYBOOK_ITEMS = [
+      { title: "1. Fokus Pada Identiti, Bukan Sekadar Matlamat", body: "Matlamat ialah tentang hasil yang anda mahu capai. Sistem ialah proses yang membawa ke sana. Jangan kata 'Saya mahu kurus', sebaliknya kata 'Saya ialah orang yang aktif bergerak setiap hari'. Setiap tabiat yang selesai ialah satu undian bukti identiti tersebut." },
+      { title: "2. Hukum Pertama: Jadikan Ia Jelas (Make It Obvious)", body: "Gunakan formula Niat Pelaksanaan: 'Saya akan [TABIAT] pada [MASA] di [LOKASI]' dan Tindanan Tabiat (Habit Stacking): 'Selepas saya [TABIAT LAMA], saya akan [TABIAT BAHARU]'. Susun persekitaran agar pencetus tabiat baik berada betul-betul di depan mata." },
+      { title: "3. Hukum Kedua: Jadikan Ia Menarik (Make It Attractive)", body: "Gabungkan perkara yang ANDA PERLU buat dengan perkara yang ANDA SUKA buat (Temptation Bundling). Contoh: Hanya dengar podcast atau minum kopi istimewa selepas selesai 15 minit senaman atau bacaan." },
+      { title: "4. Hukum Ketiga: Jadikan Ia Mudah (Peraturan 2-Minit)", body: "Kurangkan geseran. Manusia cenderung memilih jalan paling kurang rintangan. Kecilkan tabiat baharu sehingga mengambil masa bawah 2 minit. Kuasai seni 'hadir setiap hari' dahulu sebelum menambah tempoh atau intensiti." },
+      { title: "5. Hukum Keempat: Jadikan Ia Memuaskan & Peraturan 2 Hari", body: "Otak mengulangi perkara yang memberi ganjaran segera. Gunakan penjejak visual (Peta Hijau) dan Kontrak Tabiat. Jika terlepas sehari kerana kecemasan, pastikan ANDA TIDAK TERLEPAS HARI KEDUA." },
+      { title: "6. Cara Pecahkan Tabiat Buruk (4 Hukum Songsang)", body: "Terbalikkan 4 hukum tadi: (1) Jadikan ia GHAIB (buang pencetus), (2) Jadikan ia TIDAK MENARIK (sedari kos masa depan), (3) Jadikan ia SUKAR (tambah halangan/geseran 20 saat), dan (4) Jadikan ia TIDAK MEMUASKAN (penalti melalui rakan akauntabiliti)." }
+    ];
+
+    /* =========================================================================
+       PENGURUSAN STATE & STORAN TEMPATAN (LOCALSTORAGE)
+       ========================================================================= */
+    const STORAGE_KEY = "atom1_app_state_v3";
+    const LEGACY_KEY = "atom1_app_state_v2";
+
+    const DEFAULT_STATE = {
+      hasEnteredApp: false,
+      onboarded: false,
+      createdAt: "",
+      theme: "dark",
+      sound: true,
+      isPro: false,
+      proActivatedLabel: "",
+      lowEnergyMode: false,
+      identity: "Individu yang berdisiplin, fokus dan menunaikan janji pada diri sendiri",
+      habits: [],
+      logs: {},
+      scorecard: [
+        { id: "sc1", text: "Semak telefon sejurus bangun tidur", type: "-" },
+        { id: "sc2", text: "Minum segelas air kosong waktu pagi", type: "+" },
+        { id: "sc3", text: "Gosok gigi & bersiap pagi", type: "=" }
+      ],
+      badHabits: [],
+      reviews: [],
+      contracts: [],
+      bestStreak: 0
+    };
+
+    let selectedDateOffset = 0;
+    let state = loadState();
+
+    function structuredCloneSafe(obj) { return JSON.parse(JSON.stringify(obj)); }
+
+    function loadState() {
+      try {
+        let raw = localStorage.getItem(STORAGE_KEY) || localStorage.getItem(LEGACY_KEY);
+        if (!raw) {
+          const fresh = structuredCloneSafe(DEFAULT_STATE);
+          fresh.createdAt = getDateKey();
+          return fresh;
+        }
+        const parsed = JSON.parse(raw);
+        const merged = Object.assign(structuredCloneSafe(DEFAULT_STATE), parsed);
+        if (!merged.createdAt) merged.createdAt = getDateKey();
+        if (merged.onboarded) merged.hasEnteredApp = true;
+        return merged;
+      } catch (e) {
+        const fresh = structuredCloneSafe(DEFAULT_STATE);
+        fresh.createdAt = getDateKey();
+        return fresh;
+      }
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {
+        showToast("Amaran: Storan pelayar penuh.");
+      }
+    }
+
+    function getActiveHabits() { return state.habits.filter(h => !h.archived); }
+    function getArchivedHabits() { return state.habits.filter(h => h.archived); }
+
+    /* =========================================================================
+       UTILITI TARIKH, BUNYI WEB AUDIO, KONFETI & CUSTOM CONFIRM
+       ========================================================================= */
+    function getDateKey(dateObj = new Date()) {
+      const y = dateObj.getFullYear();
+      const m = String(dateObj.getMonth() + 1).padStart(2, "0");
+      const d = String(dateObj.getDate()).padStart(2, "0");
+      return `${y}-${m}-${d}`;
+    }
+
+    function getOffsetDateKey(daysAgo) {
+      const d = new Date();
+      d.setDate(d.getDate() - daysAgo);
+      return getDateKey(d);
+    }
+
+    function parseDateKey(key) {
+      const [y, m, d] = key.split("-").map(Number);
+      return new Date(y, m - 1, d);
+    }
+
+    function formatMalayDate(dateObj = new Date()) {
+      const days = ["Ahad", "Isnin", "Selasa", "Rabu", "Khamis", "Jumaat", "Sabtu"];
+      const months = ["Jan", "Feb", "Mac", "Apr", "Mei", "Jun", "Jul", "Ogo", "Sep", "Okt", "Nov", "Dis"];
+      return `${days[dateObj.getDay()]}, ${dateObj.getDate()} ${months[dateObj.getMonth()]} ${dateObj.getFullYear()}`;
+    }
+
+    function uid(prefix = "id") {
+      return prefix + "_" + Math.random().toString(36).slice(2, 9) + Date.now().toString(36).slice(-4);
+    }
+
+    function escapeHtml(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    let pendingConfirmAction = null;
+    function showConfirm(title, message, onConfirm, okLabel = "Teruskan", isDanger = true) {
+      document.getElementById("confirmTitle").textContent = title;
+      document.getElementById("confirmMessage").textContent = message;
+      const okBtn = document.getElementById("confirmOkBtn");
+      okBtn.textContent = okLabel;
+      okBtn.className = isDanger ? "btn btn-danger" : "btn btn-primary";
+      okBtn.style.flex = "1";
+      pendingConfirmAction = onConfirm;
+      openModal("confirmModal");
+    }
+
+    document.getElementById("confirmOkBtn").addEventListener("click", () => {
+      closeModal("confirmModal");
+      if (typeof pendingConfirmAction === "function") {
+        const fn = pendingConfirmAction;
+        pendingConfirmAction = null;
+        fn();
+      }
+    });
+
+    let audioCtx = null;
+    function playTone(type = "check") {
+      if (!state.sound) return;
+      try {
+        if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        if (audioCtx.state === "suspended") audioCtx.resume();
+        const now = audioCtx.currentTime;
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+
+        if (type === "check") {
+          osc.type = "sine";
+          osc.frequency.setValueAtTime(523.25, now);
+          osc.frequency.exponentialRampToValueAtTime(783.99, now + 0.12);
+          gain.gain.setValueAtTime(0.14, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.22);
+          osc.start(now);
+          osc.stop(now + 0.22);
+        } else if (type === "celebrate") {
+          [523.25, 659.25, 783.99, 1046.5].forEach((freq, i) => {
+            const o = audioCtx.createOscillator();
+            const g = audioCtx.createGain();
+            o.connect(g); g.connect(audioCtx.destination);
+            o.type = "triangle";
+            o.frequency.setValueAtTime(freq, now + i * 0.08);
+            g.gain.setValueAtTime(0.12, now + i * 0.08);
+            g.gain.exponentialRampToValueAtTime(0.001, now + i * 0.08 + 0.25);
+            o.start(now + i * 0.08);
+            o.stop(now + i * 0.08 + 0.25);
+          });
+        } else {
+          osc.type = "sine";
+          osc.frequency.setValueAtTime(340, now);
+          gain.gain.setValueAtTime(0.08, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.1);
+          osc.start(now);
+          osc.stop(now + 0.1);
+        }
+      } catch (e) {}
+    }
+
+    function fireConfetti() {
+      const canvas = document.getElementById("confettiCanvas");
+      const ctx = canvas.getContext("2d");
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+      const colors = ["#10b981", "#34d399", "#f59e0b", "#38bdf8", "#a855f7"];
+      const particles = Array.from({ length: 65 }, () => ({
+        x: Math.random() * canvas.width,
+        y: -10 - Math.random() * 60,
+        r: 4 + Math.random() * 5,
+        c: colors[Math.floor(Math.random() * colors.length)],
+        vx: (Math.random() - 0.5) * 4,
+        vy: 3 + Math.random() * 4,
+        rot: Math.random() * 360
+      }));
+      let frames = 0;
+      function draw() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        particles.forEach(p => {
+          p.x += p.vx; p.y += p.vy; p.rot += 6;
+          ctx.save();
+          ctx.translate(p.x, p.y);
+          ctx.rotate(p.rot * Math.PI / 180);
+          ctx.fillStyle = p.c;
+          ctx.fillRect(-p.r / 2, -p.r / 2, p.r, p.r * 0.6);
+          ctx.restore();
+        });
+        frames++;
+        if (frames < 95) requestAnimationFrame(draw);
+        else ctx.clearRect(0, 0, canvas.width, canvas.height);
+      }
+      draw();
+    }
+
+    let toastTimer = null;
+    function showToast(msg) {
+      const el = document.getElementById("toastEl");
+      el.textContent = msg;
+      el.classList.add("show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.remove("show"), 2800);
+    }
+
+    /* =========================================================================
+       PENGIRAAN METRIK
+       ========================================================================= */
+    function getTotalVotes() {
+      return Object.values(state.logs).reduce((sum, arr) => sum + (Array.isArray(arr) ? arr.length : 0), 0);
+    }
+
+    function getActiveDaysCount() {
+      return Object.values(state.logs).filter(arr => Array.isArray(arr) && arr.length > 0).length;
+    }
+
+    function calculateCurrentStreak() {
+      let streak = 0;
+      const todayKey = getDateKey();
+      const todayDone = (state.logs[todayKey] || []).length > 0;
+      let startOffset = todayDone ? 0 : 1;
+
+      for (let i = startOffset; i < 365; i++) {
+        const key = getOffsetDateKey(i);
+        if ((state.logs[key] || []).length > 0) streak++;
+        else break;
+      }
+
+      if (streak > state.bestStreak) {
+        state.bestStreak = streak;
+        saveState();
+      }
+      return streak;
+    }
+
+    function getHabitStreak(habitId) {
+      let s = 0;
+      const todayKey = getDateKey();
+      const doneToday = (state.logs[todayKey] || []).includes(habitId);
+      let start = doneToday ? 0 : 1;
+      for (let i = start; i < 365; i++) {
+        const key = getOffsetDateKey(i);
+        if ((state.logs[key] || []).includes(habitId)) s++;
+        else break;
+      }
+      return s;
+    }
+
+    function missedYesterday(habitId) {
+      const todayKey = getDateKey();
+      const yestKey = getOffsetDateKey(1);
+      const day2Key = getOffsetDateKey(2);
+      const doneToday = (state.logs[todayKey] || []).includes(habitId);
+      const doneYest = (state.logs[yestKey] || []).includes(habitId);
+      const doneDay2 = (state.logs[day2Key] || []).includes(habitId);
+      return !doneToday && !doneYest && doneDay2;
+    }
+
+    function getCompoundScore() {
+      const activeDays = getActiveDaysCount();
+      return Math.pow(1.01, activeDays).toFixed(2) + "x";
+    }
+
+    function getTimeBucket(timeStr) {
+      const hour = Number((timeStr || "07:00").split(":")[0]);
+      if (hour >= 4 && hour < 12) return { key: "pagi", label: "🌅 Pagi (04:00 – 11:59)" };
+      if (hour >= 12 && hour < 19) return { key: "petang", label: "☀️ Tengah Hari & Petang (12:00 – 18:59)" };
+      return { key: "malam", label: "🌙 Malam (19:00 – 03:59)" };
+    }
+
+    /* =========================================================================
+       MOD PAPARAN LANDING VS APLIKASI
+       ========================================================================= */
+    function showLandingScreen() {
+      document.body.classList.add("landing-mode");
+      document.getElementById("landingScreen").classList.add("active");
+      document.getElementById("mainAppShell").style.display = "none";
+      document.getElementById("bottomNav").style.display = "none";
+      document.getElementById("landingBrandName").textContent = APP_CONFIG.namaApp;
+      document.getElementById("landingPriceChip").textContent = `${APP_CONFIG.hargaPro} Sekali Sahaja`;
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function showMainApp(openOnboardIfNeeded = false) {
+      document.body.classList.remove("landing-mode");
+      document.getElementById("landingScreen").classList.remove("active");
+      document.getElementById("mainAppShell").style.display = "block";
+      document.getElementById("bottomNav").style.display = "flex";
+      state.hasEnteredApp = true;
+      saveState();
+      renderAll();
+      if (openOnboardIfNeeded && !state.onboarded) {
+        nextOnboardStep(1);
+        openModal("onboardingModal");
+      }
+    }
+
+    document.getElementById("landingStartFreeBtn").addEventListener("click", () => showMainApp(true));
+    document.getElementById("landingRedeemBtn").addEventListener("click", () => openPaywall("tetapan"));
+    document.getElementById("landingBuyProBtn").addEventListener("click", () => openPaywall("tetapan"));
+    document.getElementById("viewLandingBtn").addEventListener("click", showLandingScreen);
+
+    /* =========================================================================
+       RENDER SEMUA PAPARAN
+       ========================================================================= */
+    function renderAll() {
+      applyTheme();
+      renderHeader();
+      renderTodayTab();
+      renderArchivedHabits();
+      renderScorecard();
+      renderBadHabits();
+      renderBlueprints();
+      renderAnalytics();
+      renderContracts();
+      renderBadges();
+      renderSettings();
+    }
+
+    function applyTheme() {
+      document.documentElement.setAttribute("data-theme", state.theme);
+      document.getElementById("themeToggleBtn").textContent = state.theme === "dark" ? "☀️" : "🌙";
+      document.getElementById("soundToggleBtn").textContent = state.sound ? "🔊" : "🔇";
+    }
+
+    function renderHeader() {
+      document.getElementById("appBrandName").textContent = APP_CONFIG.namaApp;
+      document.getElementById("todayDateLabel").textContent = formatMalayDate();
+      const pill = document.getElementById("planPillBtn");
+      if (state.isPro) {
+        pill.textContent = "★ PRO AKTIF";
+        pill.className = "plan-pill pro";
+      } else {
+        pill.textContent = "UPGRADE PRO";
+        pill.className = "plan-pill free";
+      }
+    }
+
+    function setActiveDateOffset(offset) {
+      selectedDateOffset = offset;
+      document.getElementById("btnDateToday").classList.toggle("active", offset === 0);
+      document.getElementById("btnDateYesterday").classList.toggle("active", offset === 1);
+      document.getElementById("yesterdayNotice").classList.toggle("show", offset === 1);
+      document.getElementById("habitListHeading").textContent = offset === 0 ? "🎯 Tabiat Hari Ini" : "⏪ Rekod Tabiat Semalam";
+      renderTodayTab();
+    }
+
+    function renderTodayTab() {
+      document.getElementById("heroIdentityText").textContent = `"Saya ialah ${state.identity}"`;
+
+      const activeKey = getOffsetDateKey(selectedDateOffset);
+      const dayLogs = state.logs[activeKey] || [];
+      const activeHabits = getActiveHabits();
+      const total = activeHabits.length;
+      const doneCount = activeHabits.filter(h => dayLogs.includes(h.id)).length;
+      const pct = total > 0 ? Math.round((doneCount / total) * 100) : 0;
+
+      const dayWord = selectedDateOffset === 0 ? "hari ini" : "semalam";
+      document.getElementById("todayProgressLabel").textContent = `${doneCount} daripada ${total} tabiat selesai (${dayWord})`;
+      document.getElementById("todayProgressPct").textContent = `${pct}%`;
+      document.getElementById("todayProgressFill").style.width = `${pct}%`;
+
+      document.getElementById("statCompound").textContent = getCompoundScore();
+      document.getElementById("statStreak").textContent = `${calculateCurrentStreak()} 🔥`;
+      document.getElementById("statVotes").textContent = getTotalVotes();
+
+      const lowToggle = document.getElementById("lowEnergyToggle");
+      lowToggle.checked = state.lowEnergyMode;
+      document.getElementById("lowEnergyBanner").classList.toggle("active", state.lowEnergyMode);
+
+      const qBar = document.getElementById("freeQuotaBar");
+      if (state.isPro) {
+        qBar.style.display = "none";
+      } else {
+        qBar.style.display = "flex";
+        document.getElementById("quotaText").textContent = `${activeHabits.length} / ${APP_CONFIG.hadTabiatPercuma} Tabiat Aktif`;
+      }
+
+      const dayOfYear = Math.floor((new Date() - new Date(new Date().getFullYear(), 0, 0)) / 86400000);
+      document.getElementById("dailyQuoteText").textContent = `"${DAILY_QUOTES[dayOfYear % DAILY_QUOTES.length]}"`;
+
+      const container = document.getElementById("todayHabitList");
+      if (activeHabits.length === 0) {
+        container.innerHTML = `
+          <div class="empty-state">
+            <div style="font-size:32px; margin-bottom:6px;">🌱</div>
+            <strong>Belum ada tabiat aktif dalam sistem anda</strong>
+            <p class="muted small" style="margin:6px 0 14px;">Mulakan dengan satu tabiat 2-Minit yang terlalu mudah untuk anda katakan tidak.</p>
+            <button class="btn btn-primary" onclick="goToBuilder()">+ Bina Tabiat Pertama</button>
+          </div>
+        `;
+        return;
+      }
+
+      const sorted = [...activeHabits].sort((a, b) => (a.time || "07:00").localeCompare(b.time || "07:00"));
+      const groups = { pagi: [], petang: [], malam: [] };
+      const labels = {};
+      sorted.forEach(h => {
+        const b = getTimeBucket(h.time);
+        groups[b.key].push(h);
+        labels[b.key] = b.label;
+      });
+
+      const htmlParts = [];
+      ["pagi", "petang", "malam"].forEach(bucketKey => {
+        const list = groups[bucketKey];
+        if (list.length === 0) return;
+        const doneInBucket = list.filter(h => dayLogs.includes(h.id)).length;
+        htmlParts.push(`
+          <div class="time-group-head">
+            <span>${labels[bucketKey]}</span>
+            <span>${doneInBucket}/${list.length}</span>
+          </div>
+        `);
+        list.forEach(h => {
+          const isDone = dayLogs.includes(h.id);
+          const hStreak = getHabitStreak(h.id);
+          const warnMiss = selectedDateOffset === 0 && missedYesterday(h.id);
+          const displayTitle = state.lowEnergyMode ? `⚡ [2-Minit] ${h.twoMin || h.name}` : h.name;
+
+          htmlParts.push(`
+            <div class="habit-item ${isDone ? "done" : ""} ${warnMiss ? "warn-miss" : ""}">
+              <div class="habit-top">
+                <button class="check-circle" onclick="toggleHabitForActiveDate('${h.id}')" aria-label="Tanda selesai">✓</button>
+                <div class="habit-body">
+                  <div class="habit-name">${escapeHtml(displayTitle)}</div>
+                  ${h.stack ? `<div class="muted small">🔗 ${escapeHtml(h.stack)}</div>` : ""}
+                  <div class="habit-meta">
+                    <span class="chip">${escapeHtml(h.category)}</span>
+                    ${h.time ? `<span class="chip blue">⏰ ${escapeHtml(h.time)}</span>` : ""}
+                    ${h.location ? `<span class="chip">📍 ${escapeHtml(h.location)}</span>` : ""}
+                    <span class="chip green">🔥 ${hStreak} hari</span>
+                    ${warnMiss ? `<span class="chip amber">⚠️ Jangan Terlepas 2 Hari!</span>` : ""}
+                  </div>
+                  ${h.env ? `<div class="small muted" style="margin-top:6px;">🧩 Persekitaran: ${escapeHtml(h.env)}</div>` : ""}
+                  ${h.reward ? `<div class="small muted" style="margin-top:2px;">🎁 Ganjaran: ${escapeHtml(h.reward)}</div>` : ""}
+                </div>
+              </div>
+              <div class="habit-actions">
+                <button class="btn btn-ghost btn-sm" onclick="openTimerForHabit('${h.id}')">⏱️ 2 Minit</button>
+                <button class="btn btn-ghost btn-sm" onclick="exportHabitIcs('${h.id}')" title="Tambah ke Kalendar Telefon">📅 Peringatan</button>
+                <button class="btn btn-ghost btn-sm" onclick="editHabit('${h.id}')">✏️ Edit</button>
+                <button class="btn btn-ghost btn-sm" onclick="archiveHabit('${h.id}')" title="Arkibkan tanpa buang rekod">📦 Arkib</button>
+                <button class="btn btn-danger btn-sm" onclick="deleteHabit('${h.id}')" style="margin-left:auto;">Padam</button>
+              </div>
+            </div>
+          `);
+        });
+      });
+
+      container.innerHTML = htmlParts.join("");
+    }
+
+    function toggleHabitForActiveDate(habitId) {
+      const targetKey = getOffsetDateKey(selectedDateOffset);
+      if (!state.logs[targetKey]) state.logs[targetKey] = [];
+      const idx = state.logs[targetKey].indexOf(habitId);
+
+      if (idx === -1) {
+        state.logs[targetKey].push(habitId);
+        playTone("check");
+        const activeHabits = getActiveHabits();
+        const allDone = activeHabits.length > 0 && activeHabits.every(h => state.logs[targetKey].includes(h.id));
+        if (allDone) {
+          playTone("celebrate");
+          fireConfetti();
+          showToast(selectedDateOffset === 0 ? "🎉 100% SELESAI HARI INI! Identiti baharu anda semakin kukuh!" : "🎉 100% rekod Semalam lengkap! Rantaian streak anda terselamat!");
+        } else {
+          showToast("✓ +1 Undian Identiti Baharu Direkodkan!");
+        }
+      } else {
+        state.logs[targetKey].splice(idx, 1);
+        if (state.logs[targetKey].length === 0) delete state.logs[targetKey];
+        playTone("undo");
+      }
+
+      saveState();
+      renderAll();
+    }
+
+    function exportHabitIcs(habitId) {
+      const h = state.habits.find(x => x.id === habitId);
+      if (!h) return;
+      const [hh, mm] = (h.time || "07:00").split(":").map(Number);
+      const now = new Date();
+      const pad = n => String(n).padStart(2, "0");
+      const dtStart = `${now.getFullYear()}${pad(now.getMonth() + 1)}${pad(now.getDate())}T${pad(hh)}${pad(mm)}00`;
+      const endMin = mm + 15;
+      const endH = (hh + Math.floor(endMin / 60)) % 24;
+      const dtEnd = `${now.getFullYear()}${pad(now.getMonth() + 1)}${pad(now.getDate())}T${pad(endH)}${pad(endMin % 60)}00`;
+      const desc = [
+        h.stack ? `Pencetus: ${h.stack}` : "",
+        h.twoMin ? `Versi 2-Minit: ${h.twoMin}` : "",
+        h.reward ? `Ganjaran: ${h.reward}` : ""
+      ].filter(Boolean).join("\\n");
+
+      const ics = [
+        "BEGIN:VCALENDAR",
+        "VERSION:2.0",
+        "PRODID:-//ATOM1//Habit Reminder//MS",
+        "BEGIN:VEVENT",
+        `UID:${h.id}@atom1.app`,
+        `DTSTART:${dtStart}`,
+        `DTEND:${dtEnd}`,
+        "RRULE:FREQ=DAILY",
+        `SUMMARY:ATOM 1%: ${h.name}`,
+        `LOCATION:${h.location || "Lokasi pilihan anda"}`,
+        `DESCRIPTION:${desc}`,
+        "BEGIN:VALARM",
+        "TRIGGER:-PT5M",
+        "ACTION:DISPLAY",
+        `DESCRIPTION:Masa untuk tabiat 1%: ${h.name}`,
+        "END:VALARM",
+        "END:VEVENT",
+        "END:VCALENDAR"
+      ].join("\r\n");
+
+      const blob = new Blob([ics], { type: "text/calendar;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `Peringatan_ATOM1_${h.id}.ics`;
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast("📅 Fail peringatan kalendar (.ics) dimuat turun! Klik untuk masukkan ke Kalendar.");
+    }
+
+    /* =========================================================================
+       TAB 2: ARKITEK TABIAT
+       ========================================================================= */
+    function goToBuilder() {
+      switchMainTab("tab-architect");
+      switchSubTab("sub-builder");
+      document.getElementById("hName").focus();
+    }
+
+    function editHabit(id) {
+      const h = state.habits.find(x => x.id === id);
+      if (!h) return;
+      document.getElementById("editHabitId").value = h.id;
+      document.getElementById("hName").value = h.name;
+      document.getElementById("hCategory").value = h.category;
+      document.getElementById("hStack").value = h.stack || "";
+      document.getElementById("hTime").value = h.time || "07:00";
+      document.getElementById("hLocation").value = h.location || "";
+      document.getElementById("hTwoMin").value = h.twoMin || "";
+      document.getElementById("hEnv").value = h.env || "";
+      document.getElementById("hReward").value = h.reward || "";
+
+      document.getElementById("builderFormTitle").textContent = "✏️ Kemaskini Tabiat";
+      document.getElementById("saveHabitBtn").textContent = "Simpan Perubahan";
+      document.getElementById("resetHabitFormBtn").style.display = "inline-flex";
+
+      switchMainTab("tab-architect");
+      switchSubTab("sub-builder");
+    }
+
+    function resetHabitForm() {
+      document.getElementById("habitForm").reset();
+      document.getElementById("editHabitId").value = "";
+      document.getElementById("builderFormTitle").textContent = "✨ Bina Tabiat Mengikut 4 Hukum";
+      document.getElementById("saveHabitBtn").textContent = "Simpan Tabiat ke Sistem";
+      document.getElementById("resetHabitFormBtn").style.display = "none";
+    }
+
+    function archiveHabit(id) {
+      const h = state.habits.find(x => x.id === id);
+      if (!h) return;
+      showConfirm(
+        "Arkibkan Tabiat?",
+        `"${h.name}" akan disembunyikan daripada senarai harian tetapi rekod undian identiti dan statistik lamanya kekal disimpan.`,
+        () => {
+          h.archived = true;
+          saveState();
+          showToast("Tabiat diarkibkan dengan selamat.");
+          renderAll();
+        },
+        "Arkibkan",
+        false
+      );
+    }
+
+    function restoreHabit(id) {
+      const h = state.habits.find(x => x.id === id);
+      if (!h) return;
+      if (!state.isPro && getActiveHabits().length >= APP_CONFIG.hadTabiatPercuma) {
+        openPaywall("had_tabiat");
+        return;
+      }
+      h.archived = false;
+      saveState();
+      showToast("Tabiat dipulihkan ke senarai aktif!");
+      renderAll();
+    }
+
+    function deleteHabit(id) {
+      const h = state.habits.find(x => x.id === id);
+      if (!h) return;
+      showConfirm(
+        "Padam Kekal Tabiat?",
+        `Memadam "${h.name}" akan turut membersihkan log lamanya daripada statistik. Jika ingin kekalkan sejarah, pilih butang Arkib.`,
+        () => {
+          state.habits = state.habits.filter(x => x.id !== id);
+          Object.keys(state.logs).forEach(dateKey => {
+            state.logs[dateKey] = (state.logs[dateKey] || []).filter(hid => hid !== id);
+            if (state.logs[dateKey].length === 0) delete state.logs[dateKey];
+          });
+          saveState();
+          showToast("Tabiat & rekod berkaitannya telah dipadam.");
+          renderAll();
+        },
+        "Padam Kekal",
+        true
+      );
+    }
+
+    function renderArchivedHabits() {
+      const archived = getArchivedHabits();
+      const card = document.getElementById("archivedHabitsCard");
+      if (archived.length === 0) {
+        card.style.display = "none";
+        return;
+      }
+      card.style.display = "block";
+      document.getElementById("archivedCountChip").textContent = archived.length;
+      document.getElementById("archivedHabitsList").innerHTML = archived.map(h => `
+        <div class="score-row">
+          <div style="flex:1; font-size:13px; font-weight:700;">${escapeHtml(h.name)}</div>
+          <button class="btn btn-primary btn-sm" onclick="restoreHabit('${h.id}')">Pulihkan</button>
+          <button class="btn btn-danger btn-sm" onclick="deleteHabit('${h.id}')">Padam</button>
+        </div>
+      `).join("");
+    }
+
+    document.getElementById("habitForm").addEventListener("submit", function (e) {
+      e.preventDefault();
+      const editId = document.getElementById("editHabitId").value;
+
+      if (!editId && !state.isPro && getActiveHabits().length >= APP_CONFIG.hadTabiatPercuma) {
+        openPaywall("had_tabiat");
+        return;
+      }
+
+      const existing = editId ? state.habits.find(x => x.id === editId) : null;
+      const payload = {
+        id: editId || uid("hab"),
+        bpId: existing ? existing.bpId : undefined,
+        archived: false,
+        name: document.getElementById("hName").value.trim(),
+        category: document.getElementById("hCategory").value,
+        stack: document.getElementById("hStack").value.trim(),
+        time: document.getElementById("hTime").value,
+        location: document.getElementById("hLocation").value.trim(),
+        twoMin: document.getElementById("hTwoMin").value.trim(),
+        env: document.getElementById("hEnv").value.trim(),
+        reward: document.getElementById("hReward").value.trim()
+      };
+
+      if (!payload.name || !payload.twoMin) {
+        showToast("Sila lengkapkan Nama Tabiat dan Versi 2-Minit.");
+        return;
+      }
+
+      if (editId) {
+        const idx = state.habits.findIndex(x => x.id === editId);
+        if (idx !== -1) state.habits[idx] = payload;
+        showToast("Tabiat berjaya dikemaskini!");
+      } else {
+        state.habits.push(payload);
+        showToast("Tabiat baharu ditambah ke sistem!");
+      }
+
+      saveState();
+      resetHabitForm();
+      renderAll();
+      switchMainTab("tab-today");
+    });
+
+    document.getElementById("resetHabitFormBtn").addEventListener("click", resetHabitForm);
+
+    function renderScorecard() {
+      const box = document.getElementById("scorecardList");
+      if (state.scorecard.length === 0) {
+        box.innerHTML = `<p class="muted small">Tiada rutin direkodkan lagi.</p>`;
+        return;
+      }
+      box.innerHTML = state.scorecard.map(item => {
+        const chipCls = item.type === "+" ? "green" : item.type === "-" ? "red" : "";
+        const label = item.type === "+" ? "[+] Positif" : item.type === "-" ? "[-] Negatif" : "[=] Neutral";
+        return `
+          <div class="score-row">
+            <div style="font-size:13px; font-weight:600; flex:1;">${escapeHtml(item.text)}</div>
+            <span class="chip ${chipCls}">${label}</span>
+            <button class="btn btn-ghost btn-sm" onclick="removeScoreItem('${item.id}')" style="padding:4px 8px;">✕</button>
+          </div>
+        `;
+      }).join("");
+    }
+
+    document.getElementById("addScoreBtn").addEventListener("click", () => {
+      const inp = document.getElementById("scoreInput");
+      const val = inp.value.trim();
+      if (!val) return;
+      state.scorecard.unshift({ id: uid("sc"), text: val, type: document.getElementById("scoreType").value });
+      inp.value = "";
+      saveState();
+      renderScorecard();
+    });
+
+    function removeScoreItem(id) {
+      state.scorecard = state.scorecard.filter(x => x.id !== id);
+      saveState();
+      renderScorecard();
+    }
+
+    let editingBadHabitId = "";
+
+    function renderBadHabits() {
+      const box = document.getElementById("badHabitContent");
+      if (!state.isPro) {
+        box.innerHTML = `
+          <div class="locked-box">
+            <div style="font-size:34px; margin-bottom:8px;">🛡️🔒</div>
+            <h3 style="font-size:16px; margin-bottom:6px;">Modul Pemecah Tabiat Buruk V2 (PRO)</h3>
+            <p class="muted small" style="margin-bottom:14px;">Hentikan ketagihan skrol telefon, bertangguh, atau tabiat merosakkan menggunakan <strong>4 Hukum Songsang</strong> + analisis pencetus tergelincir.</p>
+            <button class="btn btn-accent" onclick="openPaywall('tabiat_buruk')">🔓 Buka Modul PRO (${APP_CONFIG.hargaPro})</button>
+          </div>
+        `;
+        return;
+      }
+
+      const editTarget = editingBadHabitId ? state.badHabits.find(x => x.id === editingBadHabitId) : null;
+
+      box.innerHTML = `
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">${editTarget ? "✏️ Kemaskini Pelan Tabiat Buruk" : "🛡️ Pelan Pecahkan Tabiat Buruk (4 Hukum Songsang)"}</div>
+            ${editTarget ? `<button class="btn btn-ghost btn-sm" onclick="cancelEditBadHabit()">Batal</button>` : ""}
+          </div>
+          <form id="badHabitForm">
+            <div class="form-group">
+              <label class="form-label">Tabiat Buruk yang Mahu Dihentikan *</label>
+              <input type="text" id="bhName" value="${escapeHtml(editTarget ? editTarget.name : "")}" placeholder="Cth: Skrol TikTok/Reels hingga lewat malam" required />
+            </div>
+            <div class="form-group">
+              <label class="form-label">1. Jadikan Ia Ghaib (Buang Pencetus)</label>
+              <input type="text" id="bhInv" value="${escapeHtml(editTarget ? editTarget.invisible : "")}" placeholder="Cth: Padam ikon dari skrin utama & matikan notifikasi" required />
+            </div>
+            <div class="form-group">
+              <label class="form-label">2. Jadikan Ia Tidak Menarik (Kesan Buruk)</label>
+              <input type="text" id="bhUnat" value="${escapeHtml(editTarget ? editTarget.unattractive : "")}" placeholder="Cth: Bangun lesu, hilang fokus kerja, masa terbuang" required />
+            </div>
+            <div class="form-group">
+              <label class="form-label">3. Jadikan Ia Sukar (Tambah Geseran)</label>
+              <input type="text" id="bhDiff" value="${escapeHtml(editTarget ? editTarget.difficult : "")}" placeholder="Cth: Cas telefon di ruang tamu jam 10 malam" required />
+            </div>
+            <div class="form-group">
+              <label class="form-label">4. Jadikan Ia Tidak Memuaskan (Penalti)</label>
+              <input type="text" id="bhUnsat" value="${escapeHtml(editTarget ? editTarget.unsatisfying : "")}" placeholder="Cth: Bayar RM10 ke tabung keluarga jika melanggar" required />
+            </div>
+            <button type="submit" class="btn btn-primary btn-full">${editTarget ? "Simpan Perubahan Pelan" : "Simpan Pelan Pertahanan"}</button>
+          </form>
+        </div>
+        <div id="badHabitsSavedList">
+          ${state.badHabits.length === 0 ? `<div class="empty-state"><p class="muted small">Belum ada pelan pemecah tabiat buruk.</p></div>` : state.badHabits.map(b => {
+            const slips = Array.isArray(b.slips) ? b.slips : [];
+            return `
+              <div class="card">
+                <div class="card-header">
+                  <strong style="color:var(--danger);">🚫 ${escapeHtml(b.name)}</strong>
+                  <div style="display:flex; gap:4px; flex-wrap:wrap;">
+                    <span class="chip green">Bebas ${b.cleanDays || 0}h</span>
+                    <span class="chip blue">Rekod ${b.bestClean || b.cleanDays || 0}h</span>
+                  </div>
+                </div>
+                <div class="small muted" style="display:flex; flex-direction:column; gap:4px; margin-bottom:10px;">
+                  <div><strong>1. Ghaibkan:</strong> ${escapeHtml(b.invisible)}</div>
+                  <div><strong>2. Tidak Menarik:</strong> ${escapeHtml(b.unattractive)}</div>
+                  <div><strong>3. Sukarkan:</strong> ${escapeHtml(b.difficult)}</div>
+                  <div><strong>4. Penalti:</strong> ${escapeHtml(b.unsatisfying)}</div>
+                </div>
+                ${slips.length > 0 ? `
+                  <div style="background:var(--bg-soft); border:1px solid var(--border); border-radius:10px; padding:8px 10px; margin-bottom:10px; font-size:11px;">
+                    <div style="font-weight:800; color:var(--accent); margin-bottom:4px;">Nota Pengajaran Terakhir (${slips[0].date}):</div>
+                    <div><strong>Pencetus:</strong> ${escapeHtml(slips[0].trigger)}</div>
+                    <div><strong>Pelarasan:</strong> ${escapeHtml(slips[0].fix)}</div>
+                  </div>
+                ` : ""}
+                <div style="display:flex; gap:6px; flex-wrap:wrap;">
+                  <button class="btn btn-primary btn-sm" onclick="addCleanDay('${b.id}')">+1 Hari Bebas</button>
+                  <button class="btn btn-ghost btn-sm" onclick="openSlipModal('${b.id}')">⚠️ Tergelincir</button>
+                  <button class="btn btn-ghost btn-sm" onclick="editBadHabit('${b.id}')">✏️ Edit</button>
+                  <button class="btn btn-danger btn-sm" onclick="deleteBadHabit('${b.id}')" style="margin-left:auto;">Padam</button>
+                </div>
+              </div>
+            `;
+          }).join("")}
+        </div>
+      `;
+
+      const form = document.getElementById("badHabitForm");
+      if (form) {
+        form.addEventListener("submit", function (e) {
+          e.preventDefault();
+          const data = {
+            name: document.getElementById("bhName").value.trim(),
+            invisible: document.getElementById("bhInv").value.trim(),
+            unattractive: document.getElementById("bhUnat").value.trim(),
+            difficult: document.getElementById("bhDiff").value.trim(),
+            unsatisfying: document.getElementById("bhUnsat").value.trim()
+          };
+          if (editingBadHabitId) {
+            const target = state.badHabits.find(x => x.id === editingBadHabitId);
+            if (target) Object.assign(target, data);
+            editingBadHabitId = "";
+            showToast("Pelan Tabiat Buruk dikemaskini!");
+          } else {
+            state.badHabits.unshift(Object.assign({ id: uid("bh"), cleanDays: 0, bestClean: 0, slips: [] }, data));
+            showToast("Pelan Pemecah Tabiat Buruk disimpan!");
+          }
+          saveState();
+          renderBadHabits();
+        });
+      }
+    }
+
+    function editBadHabit(id) {
+      editingBadHabitId = id;
+      renderBadHabits();
+      document.getElementById("bhName").focus();
+    }
+
+    function cancelEditBadHabit() {
+      editingBadHabitId = "";
+      renderBadHabits();
+    }
+
+    function addCleanDay(id) {
+      const b = state.badHabits.find(x => x.id === id);
+      if (!b) return;
+      b.cleanDays = (b.cleanDays || 0) + 1;
+      b.bestClean = Math.max(b.bestClean || 0, b.cleanDays);
+      playTone("check");
+      saveState();
+      showToast("Syabas! +1 hari kawalan diri berjaya!");
+      renderBadHabits();
+    }
+
+    function openSlipModal(id) {
+      document.getElementById("slipBadHabitId").value = id;
+      document.getElementById("slipTriggerInput").value = "";
+      document.getElementById("slipFixInput").value = "";
+      openModal("slipModal");
+    }
+
+    document.getElementById("slipForm").addEventListener("submit", function (e) {
+      e.preventDefault();
+      const id = document.getElementById("slipBadHabitId").value;
+      const b = state.badHabits.find(x => x.id === id);
+      if (!b) return;
+      if (!Array.isArray(b.slips)) b.slips = [];
+      b.bestClean = Math.max(b.bestClean || 0, b.cleanDays || 0);
+      b.cleanDays = 0;
+      b.slips.unshift({
+        date: formatMalayDate(),
+        trigger: document.getElementById("slipTriggerInput").value.trim(),
+        fix: document.getElementById("slipFixInput").value.trim()
+      });
+      saveState();
+      closeModal("slipModal");
+      showToast("Pengajaran direkodkan. Bangkit semula hari ini!");
+      renderBadHabits();
+    });
+
+    function deleteBadHabit(id) {
+      showConfirm("Padam Pelan Tabiat Buruk?", "Pelan ini bersama catatan pencetusnya akan dipadam.", () => {
+        state.badHabits = state.badHabits.filter(x => x.id !== id);
+        if (editingBadHabitId === id) editingBadHabitId = "";
+        saveState();
+        renderBadHabits();
+        showToast("Pelan tabiat buruk dipadam.");
+      });
+    }
+
+    function isBlueprintInstalled(bp) {
+      return getActiveHabits().some(h => h.bpId === bp.id || h.name.toLowerCase() === bp.habit.name.toLowerCase());
+    }
+
+    function renderBlueprints() {
+      const box = document.getElementById("blueprintsList");
+      box.innerHTML = BLUEPRINTS.map(bp => {
+        const locked = !bp.free && !state.isPro;
+        const installed = isBlueprintInstalled(bp);
+        return `
+          <div class="blueprint-card">
+            <div style="flex:1;">
+              <div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap;">
+                <strong style="font-size:13px;">${escapeHtml(bp.title)}</strong>
+                ${bp.free ? `<span class="chip green">PERCUMA</span>` : `<span class="chip amber">PRO</span>`}
+              </div>
+              <div class="muted small" style="margin-top:3px;">${escapeHtml(bp.desc)}</div>
+            </div>
+            ${installed
+              ? `<button class="btn btn-ghost btn-sm" disabled>✓ Dipasang</button>`
+              : `<button class="btn ${locked ? "btn-ghost" : "btn-primary"} btn-sm" onclick="installBlueprint('${bp.id}')">${locked ? "🔒 Buka" : "+ Pasang"}</button>`
+            }
+          </div>
+        `;
+      }).join("");
+    }
+
+    function installBlueprint(bpId) {
+      const bp = BLUEPRINTS.find(x => x.id === bpId);
+      if (!bp) return;
+      if (isBlueprintInstalled(bp)) {
+        showToast("Blueprint ini sudah dipasang dalam senarai aktif anda.");
+        return;
+      }
+      if (!bp.free && !state.isPro) {
+        openPaywall("blueprint");
+        return;
+      }
+      if (!state.isPro && getActiveHabits().length >= APP_CONFIG.hadTabiatPercuma) {
+        openPaywall("had_tabiat");
+        return;
+      }
+      state.habits.push(Object.assign({ id: uid("hab"), bpId: bp.id, archived: false }, bp.habit));
+      saveState();
+      playTone("check");
+      showToast(`Blueprint "${bp.title}" dipasang!`);
+      renderAll();
+      switchMainTab("tab-today");
+    }
+
+    /* =========================================================================
+       TAB 3: ANALITIK & KAD BUKTI IDENTITI
+       ========================================================================= */
+    function renderAnalytics() {
+      const grid = document.getElementById("heatmapGrid");
+      const totalDays = 35;
+      const todayDate = new Date();
+      const startDate = new Date();
+      startDate.setDate(todayDate.getDate() - (totalDays - 1));
+
+      const startWeekdayMon = (startDate.getDay() + 6) % 7;
+      const cells = [];
+      for (let p = 0; p < startWeekdayMon; p++) {
+        cells.push(`<div class="heat-cell empty-pad"></div>`);
+      }
+
+      const logKeys = Object.keys(state.logs).filter(k => (state.logs[k] || []).length > 0).sort();
+      const earliestKey = [state.createdAt, logKeys[0]].filter(Boolean).sort()[0] || getDateKey();
+      const diffMs = parseDateKey(getDateKey()) - parseDateKey(earliestKey);
+      const trackedWindowDays = Math.min(totalDays, Math.max(1, Math.floor(diffMs / 86400000) + 1));
+
+      let activeInTrackedWindow = 0;
+      const activeTotalH = Math.max(getActiveHabits().length, 1);
+
+      for (let i = totalDays - 1; i >= 0; i--) {
+        const key = getOffsetDateKey(i);
+        const dateObj = new Date();
+        dateObj.setDate(dateObj.getDate() - i);
+        const count = (state.logs[key] || []).length;
+        const ratio = count / activeTotalH;
+
+        let lvl = "";
+        if (count > 0) {
+          if (i < trackedWindowDays) activeInTrackedWindow++;
+          if (ratio >= 0.9) lvl = "lvl-3";
+          else if (ratio >= 0.45) lvl = "lvl-2";
+          else lvl = "lvl-1";
+        }
+        const isLockedCell = !state.isPro && i >= 14;
+        const isToday = i === 0;
+        const clickAttr = isLockedCell ? `onclick="openPaywall('peta_35')"` : "";
+        cells.push(`
+          <div class="heat-cell ${lvl} ${isToday ? "today" : ""} ${isLockedCell ? "locked" : ""}" ${clickAttr} title="${isLockedCell ? "Buka PRO untuk lihat sejarah 35 hari" : `${key}: ${count} tabiat`}">
+            <span>${isLockedCell ? "🔒" : dateObj.getDate()}</span>
+          </div>
+        `);
+      }
+
+      grid.innerHTML = cells.join("");
+      const rate = Math.min(100, Math.round((activeInTrackedWindow / trackedWindowDays) * 100));
+      document.getElementById("consistencyRateChip").textContent = `${rate}% Konsisten`;
+      document.getElementById("consistencySubLabel").textContent = `Dikira berdasarkan ${trackedWindowDays} hari sejak anda bermula (${activeInTrackedWindow}/${trackedWindowDays} hari aktif).`;
+
+      document.getElementById("anBestStreak").textContent = state.bestStreak;
+      document.getElementById("anTotalDays").textContent = getActiveDaysCount();
+      document.getElementById("anTotalCheckins").textContent = getTotalVotes();
+
+      const t = Math.min(getActiveDaysCount(), 60) / 60;
+      const omt = 1 - t;
+      const userX = omt * omt * 20 + 2 * omt * t * 155 + t * t * 280;
+      const userY = omt * omt * 125 + 2 * omt * t * 118 + t * t * 18;
+
+      document.getElementById("compoundChartBox").innerHTML = `
+        <svg viewBox="0 0 300 145" width="100%" height="145" xmlns="http://www.w3.org/2000/svg">
+          <line x1="20" y1="125" x2="285" y2="125" stroke="var(--border)" stroke-width="1.5"/>
+          <line x1="20" y1="15" x2="20" y2="125" stroke="var(--border)" stroke-width="1.5"/>
+          <line x1="20" y1="125" x2="280" y2="25" stroke="var(--text-muted)" stroke-dasharray="4 4" stroke-width="1.5" opacity="0.55"/>
+          <path d="M 20 125 Q 155 118, 280 18" fill="none" stroke="var(--primary)" stroke-width="3"/>
+          <text x="82" y="103" fill="var(--accent)" font-size="9" font-weight="700">Lembah Kekecewaan</text>
+          <text x="176" y="34" fill="var(--primary)" font-size="9" font-weight="700">Lonjakan 1%</text>
+          <circle cx="${userX.toFixed(1)}" cy="${userY.toFixed(1)}" r="6" fill="var(--accent)" stroke="#fff" stroke-width="2"/>
+          <text x="${Math.min(userX, 224).toFixed(1)}" y="${Math.max(userY - 10, 14).toFixed(1)}" fill="var(--text)" font-size="9" font-weight="800">Anda (${getActiveDaysCount()}h)</text>
+        </svg>
+      `;
+
+      const wrCard = document.getElementById("weeklyReviewCard");
+      if (!state.isPro) {
+        wrCard.innerHTML = `
+          <div class="locked-box" style="border:none; padding:10px 4px; background:none;">
+            <div style="font-size:28px; margin-bottom:6px;">🧭🔒</div>
+            <h3 style="font-size:15px; margin-bottom:4px;">Semakan Mingguan 1% (PRO)</h3>
+            <p class="muted small" style="margin-bottom:12px;">Audit minggu anda seperti sistem Atomic Habits: kenal pasti geseran terbesar dan laraskan sistem untuk minggu hadapan.</p>
+            <button class="btn btn-accent btn-sm" onclick="openPaywall('semakan_mingguan')">🔓 Buka Semakan Mingguan</button>
+          </div>
+        `;
+      } else {
+        wrCard.innerHTML = `
+          <div class="card-title" style="margin-bottom:8px;">🧭 Semakan Mingguan 1% (Audit Sistem)</div>
+          <form id="reviewForm">
+            <div class="form-group">
+              <label class="form-label">1. Kemenangan Minggu Ini (Apa berjalan lancar?)</label>
+              <input type="text" id="rvWins" placeholder="Cth: Konsisten baca buku 5 daripada 7 hari" required />
+            </div>
+            <div class="form-group">
+              <label class="form-label">2. Geseran Terbesar (Apa buat saya tersangkut?)</label>
+              <input type="text" id="rvFriction" placeholder="Cth: Tidur lambat sebab skrol telefon" required />
+            </div>
+            <div class="form-group">
+              <label class="form-label">3. Pelarasan 1% Minggu Hadapan</label>
+              <input type="text" id="rvAdjust" placeholder="Cth: Cas telefon di ruang tamu jam 10 malam" required />
+            </div>
+            <button type="submit" class="btn btn-primary btn-full">Simpan Refleksi Mingguan</button>
+          </form>
+          <div style="margin-top:12px;">
+            ${state.reviews.slice(0, 8).map(r => `
+              <div style="background:var(--bg-soft); border:1px solid var(--border); border-radius:12px; padding:10px; margin-bottom:8px; font-size:12px;">
+                <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:4px;">
+                  <span style="font-weight:800; color:var(--primary);">📅 ${escapeHtml(r.date)}</span>
+                  <button class="btn btn-ghost btn-sm" onclick="deleteReview('${r.id}')" style="padding:2px 7px; font-size:11px;">✕</button>
+                </div>
+                <div><strong>Menang:</strong> ${escapeHtml(r.wins)}</div>
+                <div><strong>Geseran:</strong> ${escapeHtml(r.friction)}</div>
+                <div><strong>Pelarasan:</strong> ${escapeHtml(r.adjust)}</div>
+              </div>
+            `).join("")}
+          </div>
+        `;
+
+        document.getElementById("reviewForm").addEventListener("submit", function (e) {
+          e.preventDefault();
+          state.reviews.unshift({
+            id: uid("rv"),
+            date: formatMalayDate(),
+            wins: document.getElementById("rvWins").value.trim(),
+            friction: document.getElementById("rvFriction").value.trim(),
+            adjust: document.getElementById("rvAdjust").value.trim()
+          });
+          saveState();
+          showToast("Semakan Mingguan direkodkan!");
+          renderAnalytics();
+        });
+      }
+    }
+
+    function deleteReview(id) {
+      state.reviews = state.reviews.filter(x => x.id !== id);
+      saveState();
+      renderAnalytics();
+    }
+
+    document.getElementById("openShareCardBtn").addEventListener("click", () => {
+      if (!state.isPro) {
+        openPaywall("kad_bukti");
+        return;
+      }
+      drawIdentityShareCard();
+      openModal("shareCardModal");
+    });
+
+    function drawIdentityShareCard() {
+      const c = document.getElementById("shareCardCanvas");
+      const ctx = c.getContext("2d");
+      const w = c.width, h = c.height;
+
+      const bg = ctx.createLinearGradient(0, 0, w, h);
+      bg.addColorStop(0, "#0b1120");
+      bg.addColorStop(0.55, "#112438");
+      bg.addColorStop(1, "#07261f");
+      ctx.fillStyle = bg;
+      ctx.fillRect(0, 0, w, h);
+
+      ctx.strokeStyle = "rgba(16, 185, 129, 0.45)";
+      ctx.lineWidth = 4;
+      ctx.strokeRect(28, 28, w - 56, h - 56);
+
+      ctx.fillStyle = "#10b981";
+      ctx.font = "900 26px sans-serif";
+      ctx.textAlign = "center";
+      ctx.fillText("ATOM 1%  •  BUKTI IDENTITI BAHARU", w / 2, 105);
+
+      ctx.fillStyle = "#94a3b8";
+      ctx.font = "600 20px sans-serif";
+      ctx.fillText(formatMalayDate(), w / 2, 145);
+
+      ctx.fillStyle = "#f8fafc";
+      ctx.font = "800 34px sans-serif";
+      const words = (`"Saya ialah ${state.identity}"`).split(" ");
+      let line = "", y = 245;
+      words.forEach(word => {
+        const test = line + word + " ";
+        if (ctx.measureText(test).width > w - 130 && line) {
+          ctx.fillText(line.trim(), w / 2, y);
+          line = word + " ";
+          y += 46;
+        } else {
+          line = test;
+        }
+      });
+      if (line) ctx.fillText(line.trim(), w / 2, y);
+
+      const stats = [
+        { val: getCompoundScore(), lbl: "KUASA KOMPAUN 1%" },
+        { val: `${calculateCurrentStreak()} Hari`, lbl: "STREAK SEMASA" },
+        { val: String(getTotalVotes()), lbl: "UNDIAN IDENTITI" }
+      ];
+      const boxW = 195, boxH = 145, gap = 20, startX = (w - (boxW * 3 + gap * 2)) / 2, boxY = 500;
+      stats.forEach((st, idx) => {
+        const bx = startX + idx * (boxW + gap);
+        ctx.fillStyle = "rgba(22, 32, 54, 0.9)";
+        ctx.fillRect(bx, boxY, boxW, boxH);
+        ctx.strokeStyle = "rgba(16, 185, 129, 0.45)";
+        ctx.lineWidth = 2;
+        ctx.strokeRect(bx, boxY, boxW, boxH);
+
+        ctx.fillStyle = "#10b981";
+        ctx.font = "900 40px sans-serif";
+        ctx.fillText(st.val, bx + boxW / 2, boxY + 72);
+
+        ctx.fillStyle = "#94a3b8";
+        ctx.font = "700 14px sans-serif";
+        ctx.fillText(st.lbl, bx + boxW / 2, boxY + 114);
+      });
+
+      ctx.fillStyle = "#f59e0b";
+      ctx.font = "800 22px sans-serif";
+      ctx.fillText("1% Lebih Baik Setiap Hari = 37.78× Setahun", w / 2, 745);
+
+      ctx.fillStyle = "#64748b";
+      ctx.font = "600 18px sans-serif";
+      ctx.fillText("Dibina dengan Sistem Tabiat ATOM 1%", w / 2, 815);
+
+      document.getElementById("shareCardPreview").src = c.toDataURL("image/png");
+    }
+
+    document.getElementById("downloadShareCardBtn").addEventListener("click", () => {
+      const c = document.getElementById("shareCardCanvas");
+      const a = document.createElement("a");
+      a.href = c.toDataURL("image/png");
+      a.download = `ATOM1_Bukti_Identiti_${getDateKey()}.png`;
+      a.click();
+      showToast("Kad Bukti PNG dimuat turun!");
+    });
+
+    document.getElementById("nativeShareCardBtn").addEventListener("click", async () => {
+      const c = document.getElementById("shareCardCanvas");
+      if (navigator.share && navigator.canShare) {
+        c.toBlob(async (blob) => {
+          try {
+            const file = new File([blob], `ATOM1_Bukti_${getDateKey()}.png`, { type: "image/png" });
+            if (navigator.canShare({ files: [file] })) {
+              await navigator.share({
+                title: "Bukti Identiti ATOM 1%",
+                text: `Saya sedang membina identiti baharu 1% setiap hari! Streak: ${calculateCurrentStreak()} hari, Undian: ${getTotalVotes()}.`,
+                files: [file]
+              });
+              return;
+            }
+          } catch (e) {}
+          showToast("Gunakan butang Muat Turun PNG untuk kongsi terus ke WhatsApp/IG.");
+        });
+      } else {
+        showToast("Gunakan butang Muat Turun PNG untuk kongsi terus ke WhatsApp/IG.");
+      }
+    });
+
+    /* =========================================================================
+       TAB 4: KONTRAK, LENCANA & BUKU POKET
+       ========================================================================= */
+    document.getElementById("contractForm").addEventListener("submit", function (e) {
+      e.preventDefault();
+      if (!state.isPro && state.contracts.length >= 1) {
+        openPaywall("kontrak");
+        return;
+      }
+      state.contracts.unshift({
+        id: uid("ct"),
+        promise: document.getElementById("cPromise").value.trim(),
+        partner: document.getElementById("cPartner").value.trim(),
+        endDate: document.getElementById("cDate").value,
+        penalty: document.getElementById("cPenalty").value.trim(),
+        signedAt: formatMalayDate()
+      });
+      this.reset();
+      const d = new Date();
+      d.setDate(d.getDate() + 30);
+      document.getElementById("cDate").value = getDateKey(d);
+      saveState();
+      playTone("celebrate");
+      showToast("✍️ Kontrak Tabiat dimeterai!");
+      renderContracts();
+    });
+
+    function renderContracts() {
+      const box = document.getElementById("contractsList");
+      if (state.contracts.length === 0) {
+        box.innerHTML = `<p class="muted small">Belum ada kontrak dimeterai. Buat satu komitmen rasmi hari ini.</p>`;
+        return;
+      }
+      box.innerHTML = state.contracts.map(c => {
+        const waText = encodeURIComponent(
+          `✍️ KONTRAK TABIAT ATOM 1%\n\nSaya berikrar: ${c.promise}\nTamat Cabaran: ${c.endDate}\nSaksi / Rakan Akauntabiliti: ${c.partner}\nPenalti jika terlepas 2 hari berturut-turut: ${c.penalty}\n\nDimeterai pada: ${c.signedAt}`
+        );
+        return `
+          <div style="background:var(--bg-soft); border:1px solid var(--primary); border-radius:12px; padding:12px; margin-bottom:10px;">
+            <div style="font-size:11px; font-weight:800; color:var(--primary);">KONTRAK AKTIF • ${escapeHtml(c.signedAt)}</div>
+            <div style="font-size:14px; font-weight:800; margin:4px 0;">"${escapeHtml(c.promise)}"</div>
+            <div class="small muted">🤝 Saksi: <strong>${escapeHtml(c.partner)}</strong> • 🏁 Tamat: <strong>${escapeHtml(c.endDate)}</strong></div>
+            <div class="small muted" style="margin-top:2px;">⚖️ Penalti: ${escapeHtml(c.penalty)}</div>
+            <div style="display:flex; gap:6px; margin-top:10px;">
+              <a href="https://wa.me/?text=${waText}" target="_blank" rel="noopener" class="btn btn-primary btn-sm">📲 Kongsi ke WhatsApp</a>
+              <button class="btn btn-danger btn-sm" onclick="deleteContract('${c.id}')" style="margin-left:auto;">Padam</button>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function deleteContract(id) {
+      showConfirm("Padam Kontrak Tabiat?", "Kontrak ini akan dibuang daripada senarai aktif anda.", () => {
+        state.contracts = state.contracts.filter(x => x.id !== id);
+        saveState();
+        renderContracts();
+      });
+    }
+
+    function renderBadges() {
+      const votes = getTotalVotes();
+      const best = state.bestStreak;
+      const days = getActiveDaysCount();
+      const badges = [
+        { ico: "🌱", name: "Benih 1%", desc: "Rekod undian identiti pertama", ok: votes >= 1 },
+        { ico: "🔥", name: "Momentum 3 Hari", desc: "Capai streak 3 hari berturut-turut", ok: best >= 3 },
+        { ico: "⚡", name: "Pejuang 7 Hari", desc: "Konsisten penuh seminggu", ok: best >= 7 },
+        { ico: "🗳️", name: "25 Undian Identiti", desc: "Kumpul 25 bukti tabiat selesai", ok: votes >= 25 },
+        { ico: "🏔️", name: "Kalis Lembah (21h)", desc: "21 hari aktif dalam sistem", ok: days >= 21 },
+        { ico: "👑", name: "Master Identiti (66h)", desc: "Tabiat sebati selepas 66 hari", ok: days >= 66 }
+      ];
+
+      document.getElementById("badgeGrid").innerHTML = badges.map(b => `
+        <div class="badge-card ${b.ok ? "unlocked" : ""}">
+          <div class="badge-ico">${b.ico}</div>
+          <div class="badge-name">${b.name}</div>
+          <div class="badge-desc">${b.desc}</div>
+        </div>
+      `).join("");
+    }
+
+    function renderPlaybook() {
+      document.getElementById("playbookAccordion").innerHTML = PLAYBOOK_ITEMS.map((item, idx) => `
+        <div class="accordion-item ${idx === 0 ? "open" : ""}">
+          <button type="button" class="accordion-head" onclick="this.parentElement.classList.toggle('open')">
+            <span>${item.title}</span>
+            <span>▾</span>
+          </button>
+          <div class="accordion-body">${item.body}</div>
+        </div>
+      `).join("");
+    }
+
+    /* =========================================================================
+       TAB 5: TETAPAN, BACKUP & PAYWALL PRO
+       ========================================================================= */
+    function renderSettings() {
+      const box = document.getElementById("settingsPlanCard");
+      if (state.isPro) {
+        box.innerHTML = `
+          <div style="display:flex; justify-content:space-between; align-items:center;">
+            <div>
+              <span class="chip green">★ PELAN PRO SEUMUR HIDUP</span>
+              <h3 style="font-size:17px; margin-top:6px;">Semua Ciri Penuh Dibuka!</h3>
+            </div>
+            <div style="font-size:28px;">👑</div>
+          </div>
+          <p class="muted small" style="margin-top:6px;">Terima kasih kerana melabur untuk perubahan hidup 1% anda. Status: <strong>${escapeHtml(state.proActivatedLabel || "Disahkan")}</strong></p>
+        `;
+      } else {
+        box.innerHTML = `
+          <div style="display:flex; justify-content:space-between; align-items:center;">
+            <div>
+              <span class="chip amber">PELAN PERCUMA</span>
+              <h3 style="font-size:17px; margin-top:6px;">Buka Potensi Penuh ATOM 1%</h3>
+            </div>
+            <div style="font-size:26px;">🚀</div>
+          </div>
+          <p class="muted small" style="margin:6px 0 12px;">Dapatkan tabiat tanpa had, modul pemecah tabiat buruk V2, 12 blueprint, semakan mingguan, kad bukti PNG & eksport CSV dengan bayaran sekali sahaja (${APP_CONFIG.hargaPro}).</p>
+          <button class="btn btn-primary btn-full" onclick="openPaywall('tetapan')">🔓 Naik Taraf ke PRO / Masukkan Kod</button>
+        `;
+      }
+    }
+
+    function openPaywall(context = "umum") {
+      const messages = {
+        had_tabiat: `Anda telah mencapai had ${APP_CONFIG.hadTabiatPercuma} tabiat aktif percuma. Naik taraf ke PRO untuk tabiat tanpa had dan sistem lengkap.`,
+        tabiat_buruk: "Buka Modul Pemecah Tabiat Buruk V2 (4 Hukum Songsang + Log Pencetus) untuk hentikan tabiat yang menarik anda ke belakang.",
+        blueprint: "Buka semua 12 Blueprint Tabiat gaya hidup Malaysia sedia pasang 1-klik.",
+        semakan_mingguan: "Buka Semakan Mingguan 1% untuk mengaudit kemajuan dan membuang geseran setiap minggu.",
+        peta_35: "Buka Peta Konsistensi 35 Hari Penuh untuk melihat corak disiplin bulanan anda.",
+        kad_bukti: "Buka Penjana Kad Bukti Identiti PNG untuk berkongsi kemajuan anda ke WhatsApp Status & IG Story.",
+        kontrak: "Pelan Percuma menyokong 1 Kontrak Tabiat aktif. Buka PRO untuk kontrak tanpa had.",
+        csv: "Eksport laporan penuh kemajuan anda dalam format CSV (mesra Excel) dengan akses PRO.",
+        tetapan: "Bayar sekali sahaja untuk akses seumur hidup tanpa langganan bulanan."
+      };
+      document.getElementById("paywallContextMsg").textContent = messages[context] || messages.tetapan;
+      document.getElementById("pwPrice").textContent = APP_CONFIG.hargaPro;
+      document.getElementById("pwOldPrice").textContent = APP_CONFIG.hargaAsal;
+      document.getElementById("paywallBuyBtn").href = APP_CONFIG.linkBayaran;
+      document.getElementById("proCodeInput").value = "";
+      document.getElementById("proCodeFeedback").textContent = "Kod akses dihantar serta-merta selepas pembayaran disahkan.";
+      document.getElementById("proCodeFeedback").style.color = "var(--text-muted)";
+      openModal("paywallModal");
+    }
+
+    document.getElementById("redeemCodeBtn").addEventListener("click", async () => {
+      const raw = document.getElementById("proCodeInput").value.trim().toUpperCase();
+      const fb = document.getElementById("proCodeFeedback");
+      if (!raw) {
+        fb.textContent = "Sila masukkan kod akses PRO anda.";
+        fb.style.color = "var(--danger)";
+        return;
+      }
+      const hashed = await sha256Hex(raw);
+      if (APP_CONFIG.kodAksesProHashes.includes(hashed)) {
+        state.isPro = true;
+        state.proActivatedLabel = "Lesen PRO Sah";
+        saveState();
+        closeModal("paywallModal");
+        playTone("celebrate");
+        fireConfetti();
+        showToast("🎉 Tahniah! Akses Penuh ATOM 1% PRO berjaya diaktifkan!");
+        if (!state.hasEnteredApp) showMainApp(true);
+        else renderAll();
+      } else {
+        fb.textContent = "Kod tidak sah. Sila semak semula ejaan kod akses anda.";
+        fb.style.color = "var(--danger)";
+      }
+    });
+
+    /* =========================================================================
+       PEMASA 2-MINIT / FOKUS (TIMESTAMP-BASED + WAKE LOCK + VIBRATE)
+       ========================================================================= */
+    let timerInterval = null;
+    let timerTotalSec = 120;
+    let timerRemaining = 120;
+    let timerEndTimestamp = null;
+    let timerActiveHabitId = null;
+    let wakeLockSentinel = null;
+
+    async function requestWakeLock() {
+      try {
+        if ("wakeLock" in navigator) {
+          wakeLockSentinel = await navigator.wakeLock.request("screen");
+        }
+      } catch (e) {}
+    }
+
+    function releaseWakeLock() {
+      try {
+        if (wakeLockSentinel) {
+          wakeLockSentinel.release();
+          wakeLockSentinel = null;
+        }
+      } catch (e) {}
+    }
+
+    function openTimerForHabit(habitId) {
+      const h = state.habits.find(x => x.id === habitId);
+      if (!h) return;
+      timerActiveHabitId = habitId;
+      document.getElementById("timerHabitTitle").textContent = h.name;
+      document.getElementById("timerHabitSub").textContent = `Versi 2-Minit: ${h.twoMin || h.name}`;
+      setTimerSeconds(120);
+      openModal("timerModal");
+    }
+
+    function setTimerSeconds(sec) {
+      stopTimer();
+      timerTotalSec = sec;
+      timerRemaining = sec;
+      updateTimerUI();
+      document.getElementById("timerStateLbl").textContent = "Sedia";
+    }
+
+    function updateTimerUI() {
+      const safeRem = Math.max(0, timerRemaining);
+      const m = String(Math.floor(safeRem / 60)).padStart(2, "0");
+      const s = String(safeRem % 60).padStart(2, "0");
+      document.getElementById("timerNum").textContent = `${m}:${s}`;
+      const deg = (safeRem / Math.max(timerTotalSec, 1)) * 360;
+      document.getElementById("timerRing").style.setProperty("--deg", `${deg}deg`);
+    }
+
+    function syncTimerFromClock() {
+      if (!timerEndTimestamp) return;
+      const diffSec = Math.ceil((timerEndTimestamp - Date.now()) / 1000);
+      timerRemaining = Math.max(0, diffSec);
+      updateTimerUI();
+      if (timerRemaining <= 0) {
+        stopTimer();
+        document.getElementById("timerStateLbl").textContent = "Tamat! Syabas!";
+        playTone("celebrate");
+        fireConfetti();
+        if (navigator.vibrate) navigator.vibrate([120, 60, 180]);
+        showToast("🎉 Masa fokus tamat! Klik butang selesai untuk rekod undian.");
+      }
+    }
+
+    function stopTimer() {
+      clearInterval(timerInterval);
+      timerInterval = null;
+      timerEndTimestamp = null;
+      releaseWakeLock();
+      document.getElementById("timerStartBtn").textContent = "▶ Mula";
+    }
+
+    document.addEventListener("visibilitychange", () => {
+      if (!document.hidden && timerEndTimestamp) syncTimerFromClock();
+    });
+
+    document.querySelectorAll(".timer-preset").forEach(btn => {
+      btn.addEventListener("click", () => setTimerSeconds(Number(btn.dataset.sec)));
+    });
+
+    document.getElementById("timerStartBtn").addEventListener("click", () => {
+      if (timerInterval) {
+        syncTimerFromClock();
+        stopTimer();
+        document.getElementById("timerStateLbl").textContent = "Dijeda";
+        return;
+      }
+      if (timerRemaining <= 0) timerRemaining = timerTotalSec;
+      timerEndTimestamp = Date.now() + timerRemaining * 1000;
+      requestWakeLock();
+      document.getElementById("timerStartBtn").textContent = "⏸ Jeda";
+      document.getElementById("timerStateLbl").textContent = "Sedang Fokus...";
+      timerInterval = setInterval(syncTimerFromClock, 250);
+    });
+
+    document.getElementById("timerResetBtn").addEventListener("click", () => setTimerSeconds(timerTotalSec));
+
+    document.getElementById("timerCompleteBtn").addEventListener("click", () => {
+      stopTimer();
+      closeModal("timerModal");
+      if (timerActiveHabitId) {
+        const activeKey = getOffsetDateKey(selectedDateOffset);
+        if (!(state.logs[activeKey] || []).includes(timerActiveHabitId)) {
+          toggleHabitForActiveDate(timerActiveHabitId);
+        } else {
+          showToast("Tabiat ini sudah ditanda selesai!");
+        }
+      }
+    });
+
+    /* =========================================================================
+       ONBOARDING FLOW (< 60 SAAT)
+       ========================================================================= */
+    function nextOnboardStep(stepNum) {
+      document.querySelectorAll(".onboard-step").forEach(el => el.classList.remove("active"));
+      document.getElementById("obStep" + stepNum).classList.add("active");
+    }
+
+    document.querySelectorAll("#obIdentityChoices .choice-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("#obIdentityChoices .choice-btn").forEach(b => b.classList.remove("selected"));
+        btn.classList.add("selected");
+        document.getElementById("obCustomIdentity").value = "";
+      });
+    });
+
+    document.querySelectorAll("#obHabitChoices .choice-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const selected = document.querySelectorAll("#obHabitChoices .choice-btn.selected");
+        if (!btn.classList.contains("selected") && selected.length >= 3) {
+          showToast("Pilih maksimum 3 tabiat permulaan dahulu.");
+          return;
+        }
+        btn.classList.toggle("selected");
+      });
+    });
+
+    document.getElementById("finishOnboardBtn").addEventListener("click", () => {
+      const customId = document.getElementById("obCustomIdentity").value.trim();
+      const chosenIdBtn = document.querySelector("#obIdentityChoices .choice-btn.selected");
+      state.identity = customId || (chosenIdBtn ? chosenIdBtn.dataset.val : state.identity);
+
+      if (getActiveHabits().length === 0) {
+        const chosenHabits = Array.from(document.querySelectorAll("#obHabitChoices .choice-btn.selected"));
+        chosenHabits.slice(0, APP_CONFIG.hadTabiatPercuma).forEach(btn => {
+          const preset = ONBOARD_PRESETS[Number(btn.dataset.idx)];
+          if (preset) state.habits.push(Object.assign({ id: uid("hab"), archived: false }, preset));
+        });
+      }
+
+      state.onboarded = true;
+      state.hasEnteredApp = true;
+      if (!state.createdAt) state.createdAt = getDateKey();
+      saveState();
+      closeModal("onboardingModal");
+      playTone("celebrate");
+      showToast("🚀 Sistem ATOM 1% anda sedia digunakan!");
+      renderAll();
+    });
+
+    /* =========================================================================
+       EKSPORT / IMPORT JSON & CSV (UTF-8 BOM) + PANEL PEMILIK RAHSIA (7X TAP)
+       ========================================================================= */
+    document.getElementById("exportJsonBtn").addEventListener("click", () => {
+      const blob = new Blob([JSON.stringify(state, null, 2)], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `ATOM1_Backup_${getDateKey()}.json`;
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast("Fail sandaran JSON berjaya dimuat turun!");
+    });
+
+    document.getElementById("importJsonBtn").addEventListener("click", () => {
+      document.getElementById("importFileInput").click();
+    });
+
+    document.getElementById("importFileInput").addEventListener("change", function (e) {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function (ev) {
+        try {
+          const imported = JSON.parse(ev.target.result);
+          if (!imported || !Array.isArray(imported.habits)) throw new Error("Format tidak sah");
+          state = Object.assign(structuredCloneSafe(DEFAULT_STATE), imported);
+          saveState();
+          renderAll();
+          showToast("Sandaran berjaya dipulihkan!");
+        } catch (err) {
+          showToast("Gagal memulihkan: Fail JSON tidak sah.");
+        }
+      };
+      reader.readAsText(file);
+      this.value = "";
+    });
+
+    document.getElementById("exportCsvBtn").addEventListener("click", () => {
+      if (!state.isPro) {
+        openPaywall("csv");
+        return;
+      }
+      const rows = [["Tarikh", "Jumlah Tabiat Selesai", "Nama Tabiat"]];
+      Object.keys(state.logs).sort().reverse().forEach(dateKey => {
+        const ids = state.logs[dateKey] || [];
+        if (ids.length === 0) return;
+        const names = ids.map(id => {
+          const h = state.habits.find(x => x.id === id);
+          return h ? (h.archived ? `${h.name} [Arkib]` : h.name) : "Tabiat Dipadam";
+        }).join(" | ");
+        rows.push([dateKey, ids.length, `"${names.replace(/"/g, '""')}"`]);
+      });
+      const csv = "\uFEFF" + rows.map(r => r.join(",")).join("\n");
+      const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `ATOM1_Laporan_${getDateKey()}.csv`;
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast("Laporan CSV (mesra Excel) berjaya dieksport!");
+    });
+
+    let footerTapCount = 0;
+    let footerTapTimer = null;
+    document.getElementById("versionFooter").addEventListener("click", () => {
+      footerTapCount++;
+      clearTimeout(footerTapTimer);
+      footerTapTimer = setTimeout(() => { footerTapCount = 0; }, 3500);
+      if (footerTapCount >= 7) {
+        footerTapCount = 0;
+        openAdminModal();
+      }
+    });
+
+    function openAdminModal() {
+      document.getElementById("adminLockView").style.display = "block";
+      document.getElementById("adminPanelView").style.display = "none";
+      document.getElementById("adminPinInput").value = "";
+      document.getElementById("adminHashInput").value = "";
+      document.getElementById("adminHashOutput").value = "";
+      openModal("adminModal");
+    }
+
+    document.getElementById("adminUnlockBtn").addEventListener("click", async () => {
+      const pin = document.getElementById("adminPinInput").value.trim();
+      const hashedPin = await sha256Hex(pin);
+      if (hashedPin === APP_CONFIG.pinAdminHash) {
+        document.getElementById("adminLockView").style.display = "none";
+        document.getElementById("adminPanelView").style.display = "block";
+        document.getElementById("adminCurrentPlan").textContent = state.isPro ? "PRO AKTIF" : "PERCUMA (FREE)";
+        document.getElementById("adminPayLinkBox").textContent = APP_CONFIG.linkBayaran;
+      } else {
+        showToast("PIN Pemilik tidak tepat.");
+      }
+    });
+
+    document.getElementById("adminGenHashBtn").addEventListener("click", async () => {
+      const raw = document.getElementById("adminHashInput").value.trim().toUpperCase();
+      if (!raw) return;
+      const hash = await sha256Hex(raw);
+      const out = document.getElementById("adminHashOutput");
+      out.value = hash;
+      out.select();
+      try {
+        await navigator.clipboard.writeText(hash);
+        showToast("Hash SHA-256 dijana & disalin ke papan keratan!");
+      } catch (e) {
+        showToast("Hash SHA-256 berjaya dijana!");
+      }
+    });
+
+    document.getElementById("adminForceProBtn").addEventListener("click", () => {
+      state.isPro = true; state.proActivatedLabel = "Mod Ujian Pemilik"; saveState(); renderAll();
+      document.getElementById("adminCurrentPlan").textContent = "PRO AKTIF";
+      showToast("Mod PRO diaktifkan untuk ujian.");
+    });
+
+    document.getElementById("adminForceFreeBtn").addEventListener("click", () => {
+      state.isPro = false; state.proActivatedLabel = ""; saveState(); renderAll();
+      document.getElementById("adminCurrentPlan").textContent = "PERCUMA (FREE)";
+      showToast("Mod FREE diaktifkan untuk ujian.");
+    });
+
+    /* =========================================================================
+       NAVIGASI, MODAL & EVENT LISTENERS UMUM
+       ========================================================================= */
+    function switchMainTab(tabId) {
+      document.querySelectorAll(".tab-view").forEach(v => v.classList.remove("active"));
+      document.getElementById(tabId).classList.add("active");
+      document.querySelectorAll(".nav-item").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.tab === tabId);
+      });
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function switchSubTab(subId) {
+      document.querySelectorAll(".subtab-panel").forEach(p => p.style.display = "none");
+      document.getElementById(subId).style.display = "block";
+      document.querySelectorAll(".subtab").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.subtab === subId);
+      });
+    }
+
+    function openModal(id) { document.getElementById(id).classList.add("open"); }
+    function closeModal(id) { document.getElementById(id).classList.remove("open"); }
+
+    document.querySelectorAll(".nav-item").forEach(btn => {
+      btn.addEventListener("click", () => switchMainTab(btn.dataset.tab));
+    });
+
+    document.querySelectorAll(".subtab").forEach(btn => {
+      btn.addEventListener("click", () => switchSubTab(btn.dataset.subtab));
+    });
+
+    document.getElementById("themeToggleBtn").addEventListener("click", () => {
+      state.theme = state.theme === "dark" ? "light" : "dark";
+      saveState();
+      applyTheme();
+    });
+
+    document.getElementById("soundToggleBtn").addEventListener("click", () => {
+      state.sound = !state.sound;
+      saveState();
+      applyTheme();
+      showToast(state.sound ? "Bunyi diaktifkan" : "Bunyi dimatikan");
+    });
+
+    document.getElementById("planPillBtn").addEventListener("click", () => {
+      if (state.isPro) switchMainTab("tab-settings");
+      else openPaywall("tetapan");
+    });
+
+    document.getElementById("lowEnergyToggle").addEventListener("change", function () {
+      state.lowEnergyMode = this.checked;
+      saveState();
+      renderTodayTab();
+      showToast(state.lowEnergyMode ? "⚡ Mod 2-Minit Aktif! Buat versi paling kecil hari ini." : "Mod Penuh diaktifkan semula.");
+    });
+
+    document.getElementById("quickAddHabitBtn").addEventListener("click", () => {
+      if (!state.isPro && getActiveHabits().length >= APP_CONFIG.hadTabiatPercuma) {
+        openPaywall("had_tabiat");
+      } else {
+        resetHabitForm();
+        goToBuilder();
+      }
+    });
+
+    document.getElementById("editIdentityBtn").addEventListener("click", () => {
+      document.getElementById("identityEditInput").value = state.identity;
+      openModal("identityModal");
+    });
+
+    document.getElementById("saveIdentityBtn").addEventListener("click", () => {
+      const val = document.getElementById("identityEditInput").value.trim();
+      if (!val) return;
+      state.identity = val;
+      saveState();
+      closeModal("identityModal");
+      renderTodayTab();
+      showToast("Identiti baharu dikemaskini!");
+    });
+
+    document.getElementById("openPrivacyBtn").addEventListener("click", () => openModal("privacyModal"));
+
+    document.getElementById("replayOnboardBtn").addEventListener("click", () => {
+      nextOnboardStep(1);
+      openModal("onboardingModal");
+    });
+
+    document.getElementById("resetAllDataBtn").addEventListener("click", () => {
+      showConfirm(
+        "Padam Semua Data Kekal?",
+        "AMARAN: Semua rekod tabiat, streak, semakan mingguan dan kontrak akan dipadam kekal dari peranti ini.",
+        () => {
+          localStorage.removeItem(STORAGE_KEY);
+          localStorage.removeItem(LEGACY_KEY);
+          state = structuredCloneSafe(DEFAULT_STATE);
+          state.createdAt = getDateKey();
+          selectedDateOffset = 0;
+          showLandingScreen();
+          showToast("Semua data telah ditetapkan semula.");
+        },
+        "Padam Semua",
+        true
+      );
+    });
+
+    document.querySelectorAll(".modal-backdrop").forEach(bg => {
+      bg.addEventListener("click", (e) => {
+        if (e.target === bg && bg.id !== "onboardingModal") {
+          if (bg.id === "timerModal") stopTimer();
+          bg.classList.remove("open");
+        }
+      });
+    });
+
+    (function setDefaultContractDate() {
+      const d = new Date();
+      d.setDate(d.getDate() + 30);
+      document.getElementById("cDate").value = getDateKey(d);
+    })();
+
+    renderPlaybook();
+    applyTheme();
+    if (!state.hasEnteredApp) {
+      showLandingScreen();
+    } else {
+      showMainApp(true);
+    }
+  </script>
+</body>
+</html>
